@@ -13,7 +13,7 @@ class Alimentos {
       required this.tipo,
       this.id});
 
-  String calorias;
+  int calorias;
   String imagen;
   String medida;
   String nombre;
