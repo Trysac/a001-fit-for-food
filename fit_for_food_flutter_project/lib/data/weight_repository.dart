@@ -35,7 +35,9 @@ class WeightRepository {
     _entries.add(WeightEntry(day: day, weightKg: weightKg));
     _entries.sort((a, b) => a.day.compareTo(b.day));
     return _store.write(
-        storageKey, jsonEncode(_entries.map((e) => e.toJson()).toList()));
+      storageKey,
+      jsonEncode(_entries.map((e) => e.toJson()).toList()),
+    );
   }
 
   Future<void> clear() {

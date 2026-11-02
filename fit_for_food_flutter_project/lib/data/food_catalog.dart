@@ -7,9 +7,10 @@ import 'package:flutter/services.dart';
 /// `assets/data/foods.json`.
 class FoodCatalog {
   FoodCatalog(List<Food> foods)
-      : foods = List.unmodifiable(
-            [...foods]..sort((a, b) => a.name.compareTo(b.name))),
-        _byId = {for (final f in foods) f.id: f};
+    : foods = List.unmodifiable(
+        [...foods]..sort((a, b) => a.name.compareTo(b.name)),
+      ),
+      _byId = {for (final f in foods) f.id: f};
 
   static const assetPath = 'assets/data/foods.json';
 

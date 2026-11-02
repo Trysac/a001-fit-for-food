@@ -17,8 +17,11 @@ void main() {
     expect(ids.length, catalog.foods.length);
     for (final f in catalog.foods) {
       expect(f.kcal, inInclusiveRange(0, 900), reason: f.name);
-      expect(f.protein + f.carbs + f.fat, lessThanOrEqualTo(100.5),
-          reason: f.name);
+      expect(
+        f.protein + f.carbs + f.fat,
+        lessThanOrEqualTo(100.5),
+        reason: f.name,
+      );
       expect(f.servingGrams, greaterThan(0), reason: f.name);
       expect(f.unit, anyOf('g', 'ml'), reason: f.name);
     }
@@ -26,8 +29,11 @@ void main() {
 
   test('every category has foods', () {
     for (final category in FoodCategory.values) {
-      expect(catalog.foods.where((f) => f.category == category), isNotEmpty,
-          reason: category.name);
+      expect(
+        catalog.foods.where((f) => f.category == category),
+        isNotEmpty,
+        reason: category.name,
+      );
     }
   });
 
@@ -37,7 +43,9 @@ void main() {
     expect(rice.every((f) => f.name.toLowerCase().contains('rice')), isTrue);
     expect(rice.first.name.toLowerCase(), startsWith('rice'));
 
-    expect(catalog.search('brown rice').map((f) => f.id), ['brown_rice_cooked']);
+    expect(catalog.search('brown rice').map((f) => f.id), [
+      'brown_rice_cooked',
+    ]);
     expect(catalog.search('zzzz'), isEmpty);
   });
 

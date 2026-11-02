@@ -80,8 +80,9 @@ class _AddFoodPageState extends State<AddFoodPage> {
                       return ListTile(
                         title: Text(f.name),
                         subtitle: Text(
-                            '${f.kcal.round()} kcal per 100 ${f.unit} · '
-                            '${f.servingLabel} (${f.servingGrams.round()} ${f.unit})'),
+                          '${f.kcal.round()} kcal per 100 ${f.unit} · '
+                          '${f.servingLabel} (${f.servingGrams.round()} ${f.unit})',
+                        ),
                         trailing: const Icon(Icons.add_circle_outline),
                         onTap: () => _pick(f),
                       );
@@ -96,7 +97,11 @@ class _AddFoodPageState extends State<AddFoodPage> {
 
 /// Bottom sheet to choose the portion size and the meal.
 class PortionSheet extends StatefulWidget {
-  const PortionSheet({super.key, required this.food, required this.initialMeal});
+  const PortionSheet({
+    super.key,
+    required this.food,
+    required this.initialMeal,
+  });
 
   final Food food;
   final MealType initialMeal;
@@ -113,7 +118,8 @@ class _PortionSheetState extends State<PortionSheet> {
   void initState() {
     super.initState();
     _amount = TextEditingController(
-        text: widget.food.servingGrams.round().toString());
+      text: widget.food.servingGrams.round().toString(),
+    );
     _meal = widget.initialMeal;
   }
 
@@ -128,9 +134,7 @@ class _PortionSheetState extends State<PortionSheet> {
   Future<void> _add() async {
     final amount = _value;
     if (amount == null || amount <= 0) return;
-    await context
-        .read<TrackerController>()
-        .addFood(widget.food, amount, _meal);
+    await context.read<TrackerController>().addFood(widget.food, amount, _meal);
     if (mounted) Navigator.of(context).pop(true);
   }
 
@@ -142,22 +146,29 @@ class _PortionSheetState extends State<PortionSheet> {
     final valid = amount != null && amount > 0;
     return Padding(
       padding: EdgeInsets.fromLTRB(
-          24, 0, 24, 24 + MediaQuery.viewInsetsOf(context).bottom),
+        24,
+        0,
+        24,
+        24 + MediaQuery.viewInsetsOf(context).bottom,
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(food.name, style: theme.textTheme.titleLarge),
-          Text(food.category.label,
-              style: theme.textTheme.bodyMedium
-                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          Text(
+            food.category.label,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
           const SizedBox(height: 16),
           TextField(
             key: const Key('portion.amount'),
             controller: _amount,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))
+              FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
             ],
             decoration: InputDecoration(
               labelText: 'Portion',
@@ -173,8 +184,11 @@ class _PortionSheetState extends State<PortionSheet> {
               for (final factor in const [0.5, 1.0, 2.0])
                 ActionChip(
                   label: Text(_servingText(factor)),
-                  onPressed: () => setState(() => _amount.text =
-                      (food.servingGrams * factor).round().toString()),
+                  onPressed: () => setState(
+                    () => _amount.text = (food.servingGrams * factor)
+                        .round()
+                        .toString(),
+                  ),
                 ),
             ],
           ),

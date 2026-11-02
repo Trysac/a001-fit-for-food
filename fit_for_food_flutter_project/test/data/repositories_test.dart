@@ -31,7 +31,12 @@ const profile = UserProfile(
 );
 
 FoodEntry entry(String id, String day, double grams) => FoodEntry.fromFood(
-    id: id, food: apple, day: day, meal: MealType.lunch, amount: grams);
+  id: id,
+  food: apple,
+  day: day,
+  meal: MealType.lunch,
+  amount: grams,
+);
 
 void main() {
   group('ProfileRepository', () {
@@ -48,8 +53,9 @@ void main() {
     });
 
     test('ignores corrupted data and can be cleared', () async {
-      final store =
-          InMemoryKeyValueStore({ProfileRepository.storageKey: '{oops'});
+      final store = InMemoryKeyValueStore({
+        ProfileRepository.storageKey: '{oops',
+      });
       final repo = ProfileRepository(store);
       expect(repo.load(), isNull);
 

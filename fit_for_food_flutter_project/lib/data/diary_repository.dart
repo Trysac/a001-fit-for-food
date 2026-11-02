@@ -25,7 +25,9 @@ class DiaryRepository {
   }
 
   Future<void> _persist() => _store.write(
-      storageKey, jsonEncode(_entries.map((e) => e.toJson()).toList()));
+    storageKey,
+    jsonEncode(_entries.map((e) => e.toJson()).toList()),
+  );
 
   List<FoodEntry> get all => List.unmodifiable(_entries);
 

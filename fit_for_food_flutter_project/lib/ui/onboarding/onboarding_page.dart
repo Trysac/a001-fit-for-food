@@ -20,19 +20,25 @@ class OnboardingPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Icon(Icons.restaurant_menu,
-                      size: 56, color: theme.colorScheme.primary),
+                  Icon(
+                    Icons.restaurant_menu,
+                    size: 56,
+                    color: theme.colorScheme.primary,
+                  ),
                   const SizedBox(height: 12),
-                  Text('Welcome to Fit For Food',
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.headlineSmall),
+                  Text(
+                    'Welcome to Fit For Food',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.headlineSmall,
+                  ),
                   const SizedBox(height: 8),
                   Text(
                     'Tell us a little about you to calculate your daily '
                     'calorie target. Everything stays on this device.',
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant),
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
                   ),
                   const SizedBox(height: 24),
                   ProfileForm(

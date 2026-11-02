@@ -8,7 +8,7 @@ class WeightEntry {
   Map<String, Object?> toJson() => {'day': day, 'weightKg': weightKg};
 
   factory WeightEntry.fromJson(Map<String, Object?> json) => WeightEntry(
-        day: json['day'] as String,
-        weightKg: (json['weightKg'] as num).toDouble(),
-      );
+    day: json['day'] as String,
+    weightKg: (json['weightKg'] as num).toDouble(),
+  );
 }

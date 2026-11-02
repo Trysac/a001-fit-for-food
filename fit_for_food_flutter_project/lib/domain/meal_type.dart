@@ -9,8 +9,10 @@ enum MealType {
 
   final String label;
 
-  static MealType fromName(String name) => MealType.values
-      .firstWhere((m) => m.name == name, orElse: () => MealType.snack);
+  static MealType fromName(String name) => MealType.values.firstWhere(
+    (m) => m.name == name,
+    orElse: () => MealType.snack,
+  );
 
   /// A sensible default meal for the given time of day.
   static MealType forTime(DateTime time) {

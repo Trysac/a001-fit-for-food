@@ -9,16 +9,15 @@ UserProfile profile({
   double weight = 80,
   double? goal,
   ActivityLevel activity = ActivityLevel.moderate,
-}) =>
-    UserProfile(
-      name: 'Test',
-      sex: sex,
-      age: age,
-      heightCm: height,
-      weightKg: weight,
-      goalWeightKg: goal ?? weight,
-      activityLevel: activity,
-    );
+}) => UserProfile(
+  name: 'Test',
+  sex: sex,
+  age: age,
+  heightCm: height,
+  weightKg: weight,
+  goalWeightKg: goal ?? weight,
+  activityLevel: activity,
+);
 
 void main() {
   group('Mifflin-St Jeor BMR', () {
@@ -43,10 +42,14 @@ void main() {
 
   group('goal', () {
     test('maintain within 0.5 kg of the current weight', () {
-      expect(CalorieCalculator.goalFor(profile(goal: 80.4)),
-          WeightGoal.maintain);
-      expect(CalorieCalculator.goalFor(profile(goal: 79.6)),
-          WeightGoal.maintain);
+      expect(
+        CalorieCalculator.goalFor(profile(goal: 80.4)),
+        WeightGoal.maintain,
+      );
+      expect(
+        CalorieCalculator.goalFor(profile(goal: 79.6)),
+        WeightGoal.maintain,
+      );
     });
 
     test('lose and gain outside the tolerance', () {
@@ -73,21 +76,23 @@ void main() {
 
     test('weight loss never goes below the safety floor', () {
       final female = profile(
-          sex: Sex.female,
-          age: 25,
-          height: 165,
-          weight: 60,
-          goal: 55,
-          activity: ActivityLevel.sedentary);
+        sex: Sex.female,
+        age: 25,
+        height: 165,
+        weight: 60,
+        goal: 55,
+        activity: ActivityLevel.sedentary,
+      );
       // 1345.25 * 1.2 - 500 = 1114.3 -> floor
       expect(CalorieCalculator.targetsFor(female).kcal, 1200);
 
       final male = profile(
-          age: 70,
-          height: 150,
-          weight: 50,
-          goal: 45,
-          activity: ActivityLevel.sedentary);
+        age: 70,
+        height: 150,
+        weight: 50,
+        goal: 45,
+        activity: ActivityLevel.sedentary,
+      );
       expect(CalorieCalculator.targetsFor(male).kcal, 1500);
     });
 

@@ -34,10 +34,10 @@ void main() {
   late TrackerController controller;
 
   TrackerController build() => TrackerController(
-        store: store,
-        catalog: FoodCatalog([banana]),
-        clock: () => now,
-      );
+    store: store,
+    catalog: FoodCatalog([banana]),
+    clock: () => now,
+  );
 
   setUp(() {
     store = InMemoryKeyValueStore();
@@ -50,8 +50,7 @@ void main() {
     expect(controller.targets, isNull);
   });
 
-  test('saving a profile computes targets, logs weight and persists',
-      () async {
+  test('saving a profile computes targets, logs weight and persists', () async {
     await controller.saveProfile(profile);
 
     expect(controller.targets!.kcal, 2760);

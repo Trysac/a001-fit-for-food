@@ -55,18 +55,18 @@ class FoodEntry {
   final Nutrition nutrition;
 
   Map<String, Object?> toJson() => {
-        'id': id,
-        'foodId': foodId,
-        'foodName': foodName,
-        'day': day,
-        'meal': meal.name,
-        'amount': amount,
-        'unit': unit,
-        'kcal': nutrition.kcal,
-        'protein': nutrition.protein,
-        'carbs': nutrition.carbs,
-        'fat': nutrition.fat,
-      };
+    'id': id,
+    'foodId': foodId,
+    'foodName': foodName,
+    'day': day,
+    'meal': meal.name,
+    'amount': amount,
+    'unit': unit,
+    'kcal': nutrition.kcal,
+    'protein': nutrition.protein,
+    'carbs': nutrition.carbs,
+    'fat': nutrition.fat,
+  };
 
   factory FoodEntry.fromJson(Map<String, Object?> json) {
     return FoodEntry(

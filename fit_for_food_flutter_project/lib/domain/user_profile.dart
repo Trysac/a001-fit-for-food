@@ -72,14 +72,14 @@ class UserProfile {
   }
 
   Map<String, Object?> toJson() => {
-        'name': name,
-        'sex': sex.name,
-        'age': age,
-        'heightCm': heightCm,
-        'weightKg': weightKg,
-        'goalWeightKg': goalWeightKg,
-        'activityLevel': activityLevel.name,
-      };
+    'name': name,
+    'sex': sex.name,
+    'age': age,
+    'heightCm': heightCm,
+    'weightKg': weightKg,
+    'goalWeightKg': goalWeightKg,
+    'activityLevel': activityLevel.name,
+  };
 
   factory UserProfile.fromJson(Map<String, Object?> json) {
     return UserProfile(
@@ -89,8 +89,9 @@ class UserProfile {
       heightCm: (json['heightCm'] as num).toDouble(),
       weightKg: (json['weightKg'] as num).toDouble(),
       goalWeightKg: (json['goalWeightKg'] as num).toDouble(),
-      activityLevel:
-          ActivityLevel.values.byName(json['activityLevel'] as String),
+      activityLevel: ActivityLevel.values.byName(
+        json['activityLevel'] as String,
+      ),
     );
   }
 
