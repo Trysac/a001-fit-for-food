@@ -25,7 +25,7 @@ flutter run -d chrome          # or an Android device / emulator, or -d windows
 Other useful commands:
 
 ```bash
-flutter test                                    # 42 unit and widget tests
+flutter test                                    # 45 unit and widget tests
 flutter build web --release
 flutter build apk --release
 flutter run -d chrome --dart-define=DEMO=true   # sample profile and two weeks of data
@@ -42,7 +42,8 @@ flutter run -d chrome --dart-define=DEMO=true   # sample profile and two weeks o
   ceviche and lomo saltado), pick a portion and a meal, and preview the calories.
 - **History**: daily calories for 7 or 30 days against the target, and the weight
   trend towards the goal, with BMI.
-- **Settings**: edit the profile, light / dark / system theme, and reset all data.
+- **Settings**: edit the profile, light / dark / system theme, and reset the profile,
+  diary and weight log (the theme choice is kept).
 - Works on phones (bottom navigation) and wide screens (navigation rail).
 
 ## What I learned / technically interesting
@@ -58,8 +59,8 @@ flutter run -d chrome --dart-define=DEMO=true   # sample profile and two weeks o
 - **Choosing dependencies on licence, not habit.** The charts moved from Syncfusion,
   whose community licence has revenue and registration conditions, to the
   MIT-licensed `fl_chart`, so anyone can fork the project.
-- **Security clean-up.** A Firebase API key and test credentials were hard-coded in the
-  original code. They were removed, and there is no remote auth any more.
+- **Security clean-up.** A Firebase API key was hard-coded in the original code. It was
+  removed, and there is no remote auth any more.
 - **Testing the UI.** Widget tests cover onboarding validation, adding and removing
   food, the history stats, logging weight, editing the profile and resetting data. A
   demo build seeds sample data for screenshots without changing normal builds.

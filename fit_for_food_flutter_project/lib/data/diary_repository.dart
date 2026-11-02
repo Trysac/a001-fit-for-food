@@ -13,15 +13,26 @@ class DiaryRepository {
   final KeyValueStore _store;
   final List<FoodEntry> _entries;
 
+  /// Decodes each entry on its own, so one corrupted record is skipped
+  /// instead of discarding (and later overwriting) the whole diary.
   static List<FoodEntry> _decode(String? raw) {
     if (raw == null) return [];
+    final Object? list;
     try {
-      return (jsonDecode(raw) as List)
-          .map((e) => FoodEntry.fromJson(e as Map<String, Object?>))
-          .toList();
+      list = jsonDecode(raw);
     } on Object {
       return [];
     }
+    if (list is! List) return [];
+    final entries = <FoodEntry>[];
+    for (final item in list) {
+      try {
+        entries.add(FoodEntry.fromJson(item as Map<String, Object?>));
+      } on Object {
+        // Skip the unreadable entry.
+      }
+    }
+    return entries;
   }
 
   Future<void> _persist() => _store.write(

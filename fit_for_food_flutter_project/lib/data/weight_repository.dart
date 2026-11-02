@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:fit_for_food_flutter_project/data/key_value_store.dart';
+import 'package:fit_for_food_flutter_project/domain/date_key.dart';
 import 'package:fit_for_food_flutter_project/domain/weight_entry.dart';
 
 /// Stores one [WeightEntry] per day, sorted by day.
@@ -12,17 +13,29 @@ class WeightRepository {
   final KeyValueStore _store;
   final List<WeightEntry> _entries;
 
+  /// Decodes each entry on its own and skips unreadable ones (including a
+  /// day that is not a valid date key), keeping the rest.
   static List<WeightEntry> _decode(String? raw) {
     if (raw == null) return [];
+    final Object? list;
     try {
-      final list = (jsonDecode(raw) as List)
-          .map((e) => WeightEntry.fromJson(e as Map<String, Object?>))
-          .toList();
-      list.sort((a, b) => a.day.compareTo(b.day));
-      return list;
+      list = jsonDecode(raw);
     } on Object {
       return [];
     }
+    if (list is! List) return [];
+    final entries = <WeightEntry>[];
+    for (final item in list) {
+      try {
+        final entry = WeightEntry.fromJson(item as Map<String, Object?>);
+        parseDateKey(entry.day);
+        entries.add(entry);
+      } on Object {
+        // Skip the unreadable entry.
+      }
+    }
+    entries.sort((a, b) => a.day.compareTo(b.day));
+    return entries;
   }
 
   List<WeightEntry> get all => List.unmodifiable(_entries);

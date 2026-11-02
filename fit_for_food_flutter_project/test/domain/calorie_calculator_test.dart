@@ -93,7 +93,31 @@ void main() {
         goal: 45,
         activity: ActivityLevel.sedentary,
       );
-      expect(CalorieCalculator.targetsFor(male).kcal, 1500);
+      // TDEE 1311 kcal is below the 1500 kcal floor, so the target stays at
+      // maintenance instead of rising above it.
+      expect(CalorieCalculator.targetsFor(male).kcal, 1310);
+    });
+
+    test('losing never targets more than maintaining', () {
+      // TDEE 991.8 kcal is already below the 1200 kcal floor.
+      final maintain = profile(
+        sex: Sex.female,
+        age: 80,
+        height: 150,
+        weight: 45,
+        activity: ActivityLevel.sedentary,
+      );
+      final lose = profile(
+        sex: Sex.female,
+        age: 80,
+        height: 150,
+        weight: 45,
+        goal: 44,
+        activity: ActivityLevel.sedentary,
+      );
+
+      expect(CalorieCalculator.targetsFor(maintain).kcal, 990);
+      expect(CalorieCalculator.targetsFor(lose).kcal, 990);
     });
 
     test('macros split energy 25% protein, 50% carbs, 25% fat', () {

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:fit_for_food_flutter_project/domain/user_profile.dart';
 
 enum WeightGoal {
@@ -68,9 +70,10 @@ class CalorieCalculator {
     var kcal = tdee(p);
     switch (goal) {
       case WeightGoal.lose:
-        kcal += loseAdjustment;
+        // The safety floor limits the deficit; it never raises the target
+        // above maintenance for people whose TDEE is already below it.
         final floor = p.sex == Sex.male ? maleFloor : femaleFloor;
-        if (kcal < floor) kcal = floor.toDouble();
+        kcal = (kcal + loseAdjustment).clamp(min(floor.toDouble(), kcal), kcal);
       case WeightGoal.gain:
         kcal += gainAdjustment;
       case WeightGoal.maintain:

@@ -89,6 +89,21 @@ void main() {
       });
     });
 
+    test('skips a corrupted entry without losing the valid ones', () async {
+      final store = InMemoryKeyValueStore();
+      await DiaryRepository(store).add(entry('1', '2026-01-01', 100));
+      final stored = store.read(DiaryRepository.storageKey)!;
+      store.write(
+        DiaryRepository.storageKey,
+        stored.replaceFirst(']', ',{"id":"bad","kcal":null}]'),
+      );
+
+      final repo = DiaryRepository(store);
+      expect(repo.all.map((e) => e.id), ['1']);
+      await repo.add(entry('2', '2026-01-01', 100));
+      expect(DiaryRepository(store).all.map((e) => e.id), ['1', '2']);
+    });
+
     test('removes a single entry and clears everything', () async {
       final store = InMemoryKeyValueStore();
       final repo = DiaryRepository(store);
@@ -114,6 +129,15 @@ void main() {
       final reloaded = WeightRepository(store);
       expect(reloaded.all.map((e) => e.day), ['2026-01-01', '2026-01-03']);
       expect(reloaded.latest!.weightKg, 69.5);
+    });
+
+    test('skips entries with a corrupted day or weight', () async {
+      final store = InMemoryKeyValueStore({
+        WeightRepository.storageKey:
+            '[{"day":"2026-01-01","weightKg":70},{"day":"not a day","weightKg":71},{"day":"2026-01-02","weightKg":null}]',
+      });
+
+      expect(WeightRepository(store).all.map((e) => e.day), ['2026-01-01']);
     });
   });
 }
