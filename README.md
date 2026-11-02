@@ -1,41 +1,94 @@
-# Fit_For_Food_Flutter_App
- <ul>
- <li>Android App developed in flutter as a university project</li>
- </ul>
- 
-### Login y registro del usuario
-<ul>
-  <li>Pantalla de login.</li>  
-  <li>Pantalla de registro de usuario.</li>
-</ul>
-<img src="https://i.postimg.cc/W1C9ptKf/Git-Hub-App-Fit-Food-login-y-registro-1.png" width="1000"/>
+# Fit For Food
 
-### Rregistro de usuario - parte 2
-<ul>
-  <li>Pantalla de registro de datos.</li>  
-  <li>Pantalla de confirmación para registrar peso ideal del usuario.</li>
-</ul>
-<img src="https://i.postimg.cc/C5rGvQp6/Git-Hub-App-Fit-Food-login-y-registro-2.png" width="1000"/>
+A calorie and weight tracker built with Flutter: set up a profile, get a daily calorie
+target, log meals from a built-in food catalogue, and follow your calories and weight
+over time. Everything is stored on the device, with no account needed.
 
-### Registro y visualización de alimentos 
-<ul>
-  <li>Pantalla de listado de alimentos.</li>  
-  <li>Pantalla de confirmación para registrar alimento consumido del usuario.</li>
- <li>Pantalla principal para visualizar alimentos consumidos por el usuario según el horario elegido.</li>
-</ul>
-<img src="https://i.postimg.cc/JnqcXh68/Git-Hub-App-Fit-Food-2.png" width="1000"/>
+| Today | Add food | History |
+|---|---|---|
+| ![Today screen](docs/screenshots/today-phone.png) | ![Add food](docs/screenshots/addfood-phone.png) | ![History](docs/screenshots/history-phone.png) |
 
-### Reportes
-<ul>
-  <li>Pantalla de reporte de consumo de calorias.</li>  
-  <li>Pantalla de reporte de consumo de bebidas.</li>
-</ul>
-<img src="https://i.postimg.cc/Vsh0VMbT/Git-Hub-App-Fit-Food-reporte.png" width="1000"/>
+| Dark theme | Wide layout |
+|---|---|
+| ![Dark theme](docs/screenshots/today-phone-dark.png) | ![History on a wide screen](docs/screenshots/history-desktop.png) |
 
-### Información del usuario
-<ul>
-  <li>Pantalla de panel lateral.</li>  
-  <li>Pantalla de información del usuario.</li>
- <li>Pantalla de peso actual y objetivo del usuario.</li>
-</ul>
-<img src="https://i.postimg.cc/nr9rJRQW/Git-Hub-App-Fit-Food-data.png" width="1000"/>
+## Run it
+
+Requires **Flutter 3.47.9** (Dart 3.13.7) or a later 3.x stable release.
+
+```bash
+cd fit_for_food_flutter_project
+flutter pub get
+flutter run -d chrome          # or an Android device / emulator, or -d windows
+```
+
+Other useful commands:
+
+```bash
+flutter test                                    # 42 unit and widget tests
+flutter build web --release
+flutter build apk --release
+flutter run -d chrome --dart-define=DEMO=true   # sample profile and two weeks of data
+```
+
+## Features
+
+- **Profile and target**: sex, age, height, weight, activity level and goal weight
+  give a daily calorie target (Mifflin-St Jeor × activity factor, adjusted for losing
+  or gaining weight, with a safety floor) and a protein / carbs / fat split.
+- **Today**: a progress ring against the target, macro bars, and meals grouped as
+  breakfast, lunch, dinner and snacks.
+- **Add food**: search 124 foods in 10 categories (including Peruvian dishes such as
+  ceviche and lomo saltado), pick a portion and a meal, and preview the calories.
+- **History**: daily calories for 7 or 30 days against the target, and the weight
+  trend towards the goal, with BMI.
+- **Settings**: edit the profile, light / dark / system theme, and reset all data.
+- Works on phones (bottom navigation) and wide screens (navigation rail).
+
+## What I learned / technically interesting
+
+- **From a dead backend to offline-first.** The original university app depended on
+  two Firebase projects and a GitHub gist that no longer exist, so it could not run.
+  It now keeps the profile, diary and weight log as versioned JSON documents in
+  `shared_preferences`, behind a small `KeyValueStore` interface. The same code runs
+  on Android, web and Windows, and the tests use an in-memory store.
+- **Layered structure.** `domain/` holds the models and the calorie calculator (pure
+  Dart, unit-tested), `data/` the repositories and the food catalogue, `state/` a
+  single `ChangeNotifier`, and `ui/` the screens.
+- **Choosing dependencies on licence, not habit.** The charts moved from Syncfusion,
+  whose community licence has revenue and registration conditions, to the
+  MIT-licensed `fl_chart`, so anyone can fork the project.
+- **Security clean-up.** A Firebase API key and test credentials were hard-coded in the
+  original code. They were removed, and there is no remote auth any more.
+- **Testing the UI.** Widget tests cover onboarding validation, adding and removing
+  food, the history stats, logging weight, editing the profile and resetting data. A
+  demo build seeds sample data for screenshots without changing normal builds.
+
+## Project layout
+
+```text
+fit_for_food_flutter_project/
+  lib/domain/   models and the calorie calculator
+  lib/data/     storage, repositories and the food catalogue
+  lib/state/    app state (provider)
+  lib/ui/       screens and widgets
+  assets/data/foods.json   the food catalogue
+docs/database/  the original SQL and NoSQL designs
+docs/design/    the original module diagrams
+```
+
+## Credits
+
+Originally built as a university team project by **Trysac**, **VanderleiPerez**,
+**KVeramendi**, **Milagros Rivera** and **blueboya**. The 2026 rework (offline data,
+redesign, tests) was done by Trysac.
+
+- Food values in `assets/data/foods.json` are approximate, compiled for this project,
+  and not a medical or dietary reference.
+- Icons are Material Icons (Apache 2.0, bundled with Flutter). The app icon is
+  original.
+- Charts: [fl_chart](https://pub.dev/packages/fl_chart) (MIT).
+
+## License
+
+[MIT](LICENSE)
