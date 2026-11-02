@@ -59,7 +59,11 @@ class _ProfileFormState extends State<ProfileForm> {
       double.tryParse((text ?? '').trim().replaceAll(',', '.'));
 
   static FormFieldValidator<String> _range(
-      String label, double min, double max, String unit) {
+    String label,
+    double min,
+    double max,
+    String unit,
+  ) {
     return (value) {
       final v = _parse(value);
       if (v == null) return 'Enter your $label';
@@ -73,15 +77,17 @@ class _ProfileFormState extends State<ProfileForm> {
 
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
-    widget.onSubmit(UserProfile(
-      name: _name.text.trim(),
-      sex: _sex,
-      age: _parse(_age.text)!.round(),
-      heightCm: _parse(_height.text)!,
-      weightKg: _parse(_weight.text)!,
-      goalWeightKg: _parse(_goal.text)!,
-      activityLevel: _activity,
-    ));
+    widget.onSubmit(
+      UserProfile(
+        name: _name.text.trim(),
+        sex: _sex,
+        age: _parse(_age.text)!.round(),
+        heightCm: _parse(_height.text)!,
+        weightKg: _parse(_weight.text)!,
+        goalWeightKg: _parse(_goal.text)!,
+        activityLevel: _activity,
+      ),
+    );
   }
 
   @override
@@ -124,9 +130,15 @@ class _ProfileFormState extends State<ProfileForm> {
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                   decoration: const InputDecoration(
-                      labelText: 'Age', suffixText: 'years'),
-                  validator: _range('age', UserProfile.minAge.toDouble(),
-                      UserProfile.maxAge.toDouble(), ''),
+                    labelText: 'Age',
+                    suffixText: 'years',
+                  ),
+                  validator: _range(
+                    'age',
+                    UserProfile.minAge.toDouble(),
+                    UserProfile.maxAge.toDouble(),
+                    '',
+                  ),
                 ),
               ),
               const SizedBox(width: 12),
@@ -134,13 +146,20 @@ class _ProfileFormState extends State<ProfileForm> {
                 child: TextFormField(
                   key: const Key('profile.height'),
                   controller: _height,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   inputFormatters: decimal,
                   decoration: const InputDecoration(
-                      labelText: 'Height', suffixText: 'cm'),
-                  validator: _range('height', UserProfile.minHeightCm,
-                      UserProfile.maxHeightCm, ' cm'),
+                    labelText: 'Height',
+                    suffixText: 'cm',
+                  ),
+                  validator: _range(
+                    'height',
+                    UserProfile.minHeightCm,
+                    UserProfile.maxHeightCm,
+                    ' cm',
+                  ),
                 ),
               ),
             ],
@@ -153,13 +172,20 @@ class _ProfileFormState extends State<ProfileForm> {
                 child: TextFormField(
                   key: const Key('profile.weight'),
                   controller: _weight,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   inputFormatters: decimal,
                   decoration: const InputDecoration(
-                      labelText: 'Current weight', suffixText: 'kg'),
-                  validator: _range('weight', UserProfile.minWeightKg,
-                      UserProfile.maxWeightKg, ' kg'),
+                    labelText: 'Current weight',
+                    suffixText: 'kg',
+                  ),
+                  validator: _range(
+                    'weight',
+                    UserProfile.minWeightKg,
+                    UserProfile.maxWeightKg,
+                    ' kg',
+                  ),
                 ),
               ),
               const SizedBox(width: 12),
@@ -167,13 +193,20 @@ class _ProfileFormState extends State<ProfileForm> {
                 child: TextFormField(
                   key: const Key('profile.goal'),
                   controller: _goal,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   inputFormatters: decimal,
                   decoration: const InputDecoration(
-                      labelText: 'Goal weight', suffixText: 'kg'),
-                  validator: _range('goal weight', UserProfile.minWeightKg,
-                      UserProfile.maxWeightKg, ' kg'),
+                    labelText: 'Goal weight',
+                    suffixText: 'kg',
+                  ),
+                  validator: _range(
+                    'goal weight',
+                    UserProfile.minWeightKg,
+                    UserProfile.maxWeightKg,
+                    ' kg',
+                  ),
                 ),
               ),
             ],
@@ -182,6 +215,9 @@ class _ProfileFormState extends State<ProfileForm> {
           DropdownButtonFormField<ActivityLevel>(
             initialValue: _activity,
             isExpanded: true,
+            selectedItemBuilder: (context) => [
+              for (final a in ActivityLevel.values) Text(a.label),
+            ],
             decoration: const InputDecoration(
               labelText: 'Activity level',
               prefixIcon: Icon(Icons.directions_run),
@@ -190,8 +226,10 @@ class _ProfileFormState extends State<ProfileForm> {
               for (final a in ActivityLevel.values)
                 DropdownMenuItem(
                   value: a,
-                  child: Text('${a.label} - ${a.description}',
-                      overflow: TextOverflow.ellipsis),
+                  child: Text(
+                    '${a.label} - ${a.description}',
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
             ],
             onChanged: (a) => setState(() => _activity = a ?? _activity),

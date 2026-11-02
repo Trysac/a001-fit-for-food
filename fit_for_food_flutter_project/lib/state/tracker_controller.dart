@@ -11,6 +11,7 @@ import 'package:fit_for_food_flutter_project/domain/meal_type.dart';
 import 'package:fit_for_food_flutter_project/domain/nutrition.dart';
 import 'package:fit_for_food_flutter_project/domain/user_profile.dart';
 import 'package:fit_for_food_flutter_project/domain/weight_entry.dart';
+import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter/foundation.dart';
 
 /// App-wide state: the local profile, the food diary and the weight log.
@@ -19,20 +20,36 @@ class TrackerController extends ChangeNotifier {
     required KeyValueStore store,
     required this.catalog,
     DateTime Function()? clock,
-  })  : _profiles = ProfileRepository(store),
-        _diary = DiaryRepository(store),
-        _weights = WeightRepository(store),
-        _clock = clock ?? DateTime.now {
+  }) : _store = store,
+       _profiles = ProfileRepository(store),
+       _diary = DiaryRepository(store),
+       _weights = WeightRepository(store),
+       _clock = clock ?? DateTime.now {
     _profile = _profiles.load();
+    _themeMode =
+        ThemeMode.values.asNameMap()[store.read(themeModeKey)] ??
+        ThemeMode.system;
   }
 
+  static const themeModeKey = 'settings.themeMode';
+
   final FoodCatalog catalog;
+  final KeyValueStore _store;
   final ProfileRepository _profiles;
   final DiaryRepository _diary;
   final WeightRepository _weights;
   final DateTime Function() _clock;
   UserProfile? _profile;
   int _idCounter = 0;
+  late ThemeMode _themeMode;
+
+  ThemeMode get themeMode => _themeMode;
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    _themeMode = mode;
+    notifyListeners();
+    await _store.write(themeModeKey, mode.name);
+  }
 
   UserProfile? get profile => _profile;
   bool get hasProfile => _profile != null;
@@ -77,8 +94,12 @@ class TrackerController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<FoodEntry> addFood(Food food, double amount, MealType meal,
-      {String? day}) async {
+  Future<FoodEntry> addFood(
+    Food food,
+    double amount,
+    MealType meal, {
+    String? day,
+  }) async {
     final entry = FoodEntry.fromFood(
       id: '${now.microsecondsSinceEpoch}-${_idCounter++}',
       food: food,

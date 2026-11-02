@@ -11,10 +11,14 @@ Future<void> tapVisible(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
+String consumedText(WidgetTester tester) =>
+    tester.widget<Text>(find.byKey(const Key('today.consumed'))).data!;
+
 void main() {
   group('onboarding', () {
-    testWidgets('shows a validation message for every missing field',
-        (tester) async {
+    testWidgets('shows a validation message for every missing field', (
+      tester,
+    ) async {
       final controller = await pumpTestApp(tester);
 
       await tapVisible(tester, find.byKey(const Key('profile.submit')));
@@ -38,15 +42,21 @@ void main() {
       await tapVisible(tester, find.byKey(const Key('profile.submit')));
 
       expect(find.text('Age must be between 14 and 100'), findsOneWidget);
-      expect(find.text('Height must be between 120 and 230 cm'), findsOneWidget);
+      expect(
+        find.text('Height must be between 120 and 230 cm'),
+        findsOneWidget,
+      );
       expect(find.text('Weight must be between 30 and 300 kg'), findsOneWidget);
-      expect(find.text('Goal weight must be between 30 and 300 kg'),
-          findsOneWidget);
+      expect(
+        find.text('Goal weight must be between 30 and 300 kg'),
+        findsOneWidget,
+      );
       expect(controller.hasProfile, isFalse);
     });
 
-    testWidgets('valid data creates the profile and opens Today',
-        (tester) async {
+    testWidgets('valid data creates the profile and opens Today', (
+      tester,
+    ) async {
       final controller = await pumpTestApp(tester);
 
       await tester.enterText(find.byKey(const Key('profile.name')), 'Ana');
@@ -58,16 +68,17 @@ void main() {
 
       expect(controller.profile!.name, 'Ana');
       expect(controller.profile!.weightKg, 64.5);
-      expect(find.byKey(const Key('today.total')), findsOneWidget);
+      expect(find.byKey(const Key('today.consumed')), findsOneWidget);
     });
   });
 
   group('add food', () {
-    testWidgets('adding a searched food updates today total',
-        (tester) async {
+    testWidgets('adding a searched food updates today total', (tester) async {
       final controller = await pumpTestApp(tester, profile: testProfile);
       final target = controller.targets!.kcal;
-      expect(find.text('0 / $target kcal'), findsOneWidget);
+      expect(consumedText(tester), '0');
+      expect(find.text('of $target kcal'), findsOneWidget);
+      expect(find.text('$target kcal left'), findsOneWidget);
 
       await tapVisible(tester, find.byKey(const Key('today.addFood')));
       await tester.enterText(find.byKey(const Key('addFood.search')), 'ban');
@@ -84,7 +95,9 @@ void main() {
       await tapVisible(tester, find.text('Dinner'));
       await tapVisible(tester, find.byKey(const Key('portion.add')));
 
-      expect(find.text('178 / $target kcal'), findsOneWidget);
+      expect(consumedText(tester), '178');
+      expect(find.text('${target - 178} kcal left'), findsOneWidget);
+      expect(find.text('178 kcal · 1 item'), findsOneWidget);
       expect(controller.todayEntries.single.meal, MealType.dinner);
       expect(controller.todayEntries.single.amount, 200);
     });
