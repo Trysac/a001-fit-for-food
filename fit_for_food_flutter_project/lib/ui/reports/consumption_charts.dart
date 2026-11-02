@@ -10,16 +10,16 @@ import 'package:fit_for_food_flutter_project/data/backend_config.dart';
 
 /* <------------------------------ GRÁFICO_HIDRATACIÓN ------------------------------> */
 class SFHydratationLineChart extends StatefulWidget {
-  const SFHydratationLineChart({Key? key}) : super(key: key);
+  const SFHydratationLineChart({super.key});
 
   @override
-  _SFHydratationLineChartState createState() => _SFHydratationLineChartState();
+  State<SFHydratationLineChart> createState() => _SFHydratationLineChartState();
 }
 
 class _SFHydratationLineChartState extends State<SFHydratationLineChart> {
   int largo = 0;
   // Funciones para leer del flutter secure Storage
-  final _storage = new FlutterSecureStorage();
+  final _storage = FlutterSecureStorage();
   Future<String> readToken() async {
     return await _storage.read(key: 'token') ?? '';
   }
@@ -33,31 +33,29 @@ class _SFHydratationLineChartState extends State<SFHydratationLineChart> {
 
   // GET: LISTAR CONSUMO DE ALIMENTOS
 
-  final String _baseUrl = BackendConfig.databaseHost;
   final List<ConsumoAlimentos> listBebida = [];
 
   Future<List<ConsumoAlimentos>> cargarConsumo() async {
-    String _token = await readToken();
-    String _idusuario = await readId();
+    String idusuario = await readId();
 
-    final String _baseUrl = BackendConfig.databaseHost;
+    final String baseUrl = BackendConfig.databaseHost;
 
-    final url = Uri.https(_baseUrl, 'usuarios/$_idusuario/consumo.json',
+    final url = Uri.https(baseUrl, 'usuarios/$idusuario/consumo.json',
         {'auth': await _storage.read(key: 'token') ?? ''});
 
     final response = await http.get(url);
     if (json.decode(response.body) == null) return listBebida;
-    final Map<String, dynamic> _alimentosMap = json.decode(response.body);
+    final Map<String, dynamic> alimentosMap = json.decode(response.body);
     //Imprimir Json
-    print("REPORTE/sf_chart: cargar alimentos");
-    _alimentosMap.forEach((key, value) {
-      final _temp = ConsumoAlimentos.fromMap(value);
-      if (_temp.tipo == "Bebida") {
-        _temp.id = key;
-        this.listBebida.add(_temp);
+    debugPrint('REPORTE/sf_chart: cargar alimentos');
+    alimentosMap.forEach((key, value) {
+      final temp = ConsumoAlimentos.fromMap(value);
+      if (temp.tipo == 'Bebida') {
+        temp.id = key;
+        listBebida.add(temp);
       }
     });
-    return this.listBebida;
+    return listBebida;
   }
 
   //USADOS PARA EL LISTADO DE ALIMENTOS
@@ -71,8 +69,8 @@ class _SFHydratationLineChartState extends State<SFHydratationLineChart> {
     cargarConsumo().then((value) {
       setState(() {
         dataBebida.addAll(value);
-        print("REPORTS/WEIGHT : chart calorías");
-        print(dataBebida);
+        debugPrint('REPORTS/WEIGHT : chart calorías');
+        debugPrint('$dataBebida');
         lateBebida = dataBebida;
       });
     });
@@ -85,7 +83,7 @@ class _SFHydratationLineChartState extends State<SFHydratationLineChart> {
 
   @override
   Widget build(BuildContext context) {
-    List<ChartData> _charData = [
+    List<ChartData> charData = [
       for (int i = 0; i < lateBebida.length; i++)
         ChartData(
             DateTime(
@@ -96,14 +94,14 @@ class _SFHydratationLineChartState extends State<SFHydratationLineChart> {
     return SfCartesianChart(
       primaryXAxis: DateTimeAxis(
           dateFormat: DateFormat.MMMd(),
-          visibleMinimum: minDateTime,
-          visibleMaximum: _maxDateTime),
+          initialVisibleMinimum: minDateTime,
+          initialVisibleMaximum: _maxDateTime),
       zoomPanBehavior: ZoomPanBehavior(enablePanning: true),
       series: <CartesianSeries<ChartData, DateTime>>[
         LineSeries(
           markerSettings: const MarkerSettings(isVisible: true),
           width: 2.5,
-          dataSource: _charData,
+          dataSource: charData,
           dataLabelSettings: const DataLabelSettings(isVisible: true),
           xValueMapper: (ChartData data, _) => data.x,
           yValueMapper: (ChartData data, _) => data.y,
@@ -131,16 +129,16 @@ class _SFHydratationLineChartState extends State<SFHydratationLineChart> {
 //
 /* <------------------------------ GRÁFICO_CALORÍAS ------------------------------> */
 class SFCaloriesLineChart extends StatefulWidget {
-  const SFCaloriesLineChart({Key? key}) : super(key: key);
+  const SFCaloriesLineChart({super.key});
 
   @override
-  _SFCaloriesLineChartState createState() => _SFCaloriesLineChartState();
+  State<SFCaloriesLineChart> createState() => _SFCaloriesLineChartState();
 }
 
 class _SFCaloriesLineChartState extends State<SFCaloriesLineChart> {
   int largo = 0;
   // Funciones para leer del flutter secure Storage
-  final _storage = new FlutterSecureStorage();
+  final _storage = FlutterSecureStorage();
   Future<String> readToken() async {
     return await _storage.read(key: 'token') ?? '';
   }
@@ -153,30 +151,28 @@ class _SFCaloriesLineChartState extends State<SFCaloriesLineChart> {
 
   // GET: LISTAR CONSUMO DE ALIMENTOS
 
-  final String _baseUrl = BackendConfig.databaseHost;
   final List<ConsumoAlimentos> listCalorias = [];
 
   Future<List<ConsumoAlimentos>> cargarConsumo() async {
-    String _token = await readToken();
-    String _idusuario = await readId();
-    final String _baseUrl = BackendConfig.databaseHost;
+    String idusuario = await readId();
+    final String baseUrl = BackendConfig.databaseHost;
 
-    final url = Uri.https(_baseUrl, 'usuarios/$_idusuario/consumo.json',
+    final url = Uri.https(baseUrl, 'usuarios/$idusuario/consumo.json',
         {'auth': await _storage.read(key: 'token') ?? ''});
 
     final response = await http.get(url);
     if (json.decode(response.body) == null) return listCalorias;
     final Map<String, dynamic> alimentosMap = json.decode(response.body);
     //Imprimir Json
-    print("REPORT/sf_chart: cargar alimentos");
+    debugPrint('REPORT/sf_chart: cargar alimentos');
     alimentosMap.forEach((key, value) {
-      final _temp = ConsumoAlimentos.fromMap(value);
+      final temp = ConsumoAlimentos.fromMap(value);
       //if (_temp.tipo != "Bebida") {
-      _temp.id = key;
-      this.listCalorias.add(_temp);
+      temp.id = key;
+      listCalorias.add(temp);
       //}
     });
-    return this.listCalorias;
+    return listCalorias;
   }
 
   //USADOS PARA EL LISTADO DE ALIMENTOS
@@ -190,8 +186,8 @@ class _SFCaloriesLineChartState extends State<SFCaloriesLineChart> {
     cargarConsumo().then((value) {
       setState(() {
         dataCalorias.addAll(value);
-        print("REPORTS/sf_charts : chart calorías");
-        print(dataCalorias);
+        debugPrint('REPORTS/sf_charts : chart calorías');
+        debugPrint('$dataCalorias');
         lateCalorias = dataCalorias;
       });
     });
@@ -215,8 +211,8 @@ class _SFCaloriesLineChartState extends State<SFCaloriesLineChart> {
       primaryXAxis: DateTimeAxis(
           dateFormat: DateFormat.MMMd(),
           desiredIntervals: 4,
-          visibleMinimum: minDateTime,
-          visibleMaximum: _maxDateTime),
+          initialVisibleMinimum: minDateTime,
+          initialVisibleMaximum: _maxDateTime),
       zoomPanBehavior: ZoomPanBehavior(enablePanning: true),
       series: <CartesianSeries<ChartData, DateTime>>[
         LineSeries(
@@ -249,10 +245,10 @@ class _SFCaloriesLineChartState extends State<SFCaloriesLineChart> {
 
 /* <------------------------------ GRÁFICO_PESO ------------------------------> */
 class SFWeightLineChart extends StatefulWidget {
-  const SFWeightLineChart({Key? key}) : super(key: key);
+  const SFWeightLineChart({super.key});
 
   @override
-  _SFWeightLineChartState createState() => _SFWeightLineChartState();
+  State<SFWeightLineChart> createState() => _SFWeightLineChartState();
 }
 
 class _SFWeightLineChartState extends State<SFWeightLineChart> {
@@ -319,8 +315,8 @@ class _SFWeightLineChartState extends State<SFWeightLineChart> {
       primaryYAxis: CategoryAxis(isVisible: false),
       primaryXAxis: DateTimeAxis(
           dateFormat: DateFormat(DateFormat.NUM_MONTH_DAY),
-          visibleMinimum: minDateTime,
-          visibleMaximum: _maxDateTime),
+          initialVisibleMinimum: minDateTime,
+          initialVisibleMaximum: _maxDateTime),
       zoomPanBehavior: ZoomPanBehavior(enablePanning: true),
       series: <CartesianSeries>[
         SplineAreaSeries<ChartData, DateTime>(

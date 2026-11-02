@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:fit_for_food_flutter_project/ui/auth/recover_password_page.dart';
 
 class RestorePage extends StatefulWidget {
-  RestorePage({Key? key}) : super(key: key);
+  const RestorePage({super.key});
 
   @override
-  _RestorePageState createState() => _RestorePageState();
+  State<RestorePage> createState() => _RestorePageState();
 }
 
 class _RestorePageState extends State<RestorePage> {

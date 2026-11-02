@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:fit_for_food_flutter_project/ui/reports/consumption_charts.dart';
 
 class ReportsMenu extends StatefulWidget {
-  const ReportsMenu({Key? key}) : super(key: key);
+  const ReportsMenu({super.key});
 
   @override
-  _ReportsMenuState createState() => _ReportsMenuState();
+  State<ReportsMenu> createState() => _ReportsMenuState();
 }
 
 class _ReportsMenuState extends State<ReportsMenu> {
@@ -67,16 +67,15 @@ class _ReportsMenuState extends State<ReportsMenu> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
               TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: myColor ? Colors.blue : Colors.green, side: const BorderSide(color: Colors.green),
+                ),
+                onPressed: () {
+                  setState(() {
+                    myColor = !myColor;
+                  });
+                },
                 child: const Text('1 semana'),
-                style: TextButton.styleFrom(
-                  side: const BorderSide(color: Colors.green),
-                  primary: myColor ? Colors.blue : Colors.green,
-                ),
-                onPressed: () {
-                  setState(() {
-                    myColor = !myColor;
-                  });
-                },
               ),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
@@ -89,16 +88,15 @@ class _ReportsMenuState extends State<ReportsMenu> {
                 ),
               ),
               TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: myColor ? Colors.blue : Colors.green, side: const BorderSide(color: Colors.green),
+                ),
+                onPressed: () {
+                  setState(() {
+                    myColor = !myColor;
+                  });
+                },
                 child: const Text('1 mes'),
-                style: TextButton.styleFrom(
-                  side: const BorderSide(color: Colors.green),
-                  primary: myColor ? Colors.blue : Colors.green,
-                ),
-                onPressed: () {
-                  setState(() {
-                    myColor = !myColor;
-                  });
-                },
               ),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
@@ -111,16 +109,15 @@ class _ReportsMenuState extends State<ReportsMenu> {
                 ),
               ),
               TextButton(
-                child: const Text('3 meses'),
                 style: TextButton.styleFrom(
-                  side: const BorderSide(color: Colors.green),
-                  primary: myColor ? Colors.blue : Colors.green,
+                  foregroundColor: myColor ? Colors.blue : Colors.green, side: const BorderSide(color: Colors.green),
                 ),
                 onPressed: () {
                   setState(() {
                     myColor = !myColor;
                   });
                 },
+                child: const Text('3 meses'),
               ),
             ],
           ),
@@ -192,16 +189,15 @@ class _ReportsMenuState extends State<ReportsMenu> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
               TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: myColor ? Colors.blue : Colors.green, side: const BorderSide(color: Colors.green),
+                ),
+                onPressed: () {
+                  setState(() {
+                    myColor = !myColor;
+                  });
+                },
                 child: const Text('1 semana'),
-                style: TextButton.styleFrom(
-                  side: const BorderSide(color: Colors.green),
-                  primary: myColor ? Colors.blue : Colors.green,
-                ),
-                onPressed: () {
-                  setState(() {
-                    myColor = !myColor;
-                  });
-                },
               ),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
@@ -214,16 +210,15 @@ class _ReportsMenuState extends State<ReportsMenu> {
                 ),
               ),
               TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: myColor ? Colors.blue : Colors.green, side: const BorderSide(color: Colors.green),
+                ),
+                onPressed: () {
+                  setState(() {
+                    myColor = !myColor;
+                  });
+                },
                 child: const Text('1 mes'),
-                style: TextButton.styleFrom(
-                  side: const BorderSide(color: Colors.green),
-                  primary: myColor ? Colors.blue : Colors.green,
-                ),
-                onPressed: () {
-                  setState(() {
-                    myColor = !myColor;
-                  });
-                },
               ),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
@@ -236,16 +231,15 @@ class _ReportsMenuState extends State<ReportsMenu> {
                 ),
               ),
               TextButton(
-                child: const Text('3 meses'),
                 style: TextButton.styleFrom(
-                  side: const BorderSide(color: Colors.green),
-                  primary: myColor ? Colors.blue : Colors.green,
+                  foregroundColor: myColor ? Colors.blue : Colors.green, side: const BorderSide(color: Colors.green),
                 ),
                 onPressed: () {
                   setState(() {
                     myColor = !myColor;
                   });
                 },
+                child: const Text('3 meses'),
               ),
             ],
           ),

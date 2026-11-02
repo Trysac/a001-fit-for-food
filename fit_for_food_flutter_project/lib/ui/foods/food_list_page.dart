@@ -1,11 +1,6 @@
 import 'dart:async';
-import 'package:fit_for_food_flutter_project/models/food_product.dart';
 import 'package:fit_for_food_flutter_project/models/food_item.dart';
 import 'package:fit_for_food_flutter_project/models/food_consumption.dart';
-import 'package:fit_for_food_flutter_project/data/food_service.dart';
-import 'package:fit_for_food_flutter_project/ui/common/product_notifications.dart';
-import 'package:fit_for_food_flutter_project/data/foods_api.dart';
-import 'package:fit_for_food_flutter_project/models/food.dart';
 import 'package:fit_for_food_flutter_project/ui/foods/search_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -16,6 +11,8 @@ import 'dart:convert';
 import 'package:fit_for_food_flutter_project/data/backend_config.dart';
 
 class ListadoAlimentos extends StatefulWidget {
+  const ListadoAlimentos({super.key});
+
   @override
   ListadoAlimentosState createState() => ListadoAlimentosState();
 }
@@ -31,17 +28,17 @@ class ListadoAlimentosState extends State<ListadoAlimentos> {
   final List<Alimentos> _listAlimentos = [];
 
   Future<List<Alimentos>> _listarAlimentos() async {
-    Uri uri = Uri.https(_baseUrl, "alimentos.json");
+    Uri uri = Uri.https(_baseUrl, 'alimentos.json');
     final response = await http.get(uri);
     final Map<String, dynamic> alimentosMap = json.decode(response.body);
     //Imprimir Json
-    print("PAGE/LISTADO ALIMENTO: cargar alimentos");
+    debugPrint('PAGE/LISTADO ALIMENTO: cargar alimentos');
     alimentosMap.forEach((key, value) {
-      final _temp = Alimentos.fromMap(value);
-      _temp.id = key;
-      this._listAlimentos.add(_temp);
+      final temp = Alimentos.fromMap(value);
+      temp.id = key;
+      _listAlimentos.add(temp);
     });
-    return this._listAlimentos;
+    return _listAlimentos;
   }
 
 /*
@@ -50,7 +47,7 @@ class ListadoAlimentosState extends State<ListadoAlimentos> {
    POST: REGISTRAR CONSUMO
 */
   // Funciones para leer del flutter secure Storage
-  final _storage = new FlutterSecureStorage();
+  final _storage = FlutterSecureStorage();
   Future<String> readToken() async {
     return await _storage.read(key: 'token') ?? '';
   }
@@ -60,17 +57,16 @@ class ListadoAlimentosState extends State<ListadoAlimentos> {
   }
 
   Future _registrarConsumo(ConsumoAlimentos consumo) async {
-    String _token = await readToken();
-    String _idusuario = await readId();
+    String idusuario = await readId();
 
-    final String _baseUrl = BackendConfig.databaseHost;
-    final url = Uri.https(_baseUrl, 'usuarios/$_idusuario/consumo.json',
+    final String baseUrl = BackendConfig.databaseHost;
+    final url = Uri.https(baseUrl, 'usuarios/$idusuario/consumo.json',
         {'auth': await _storage.read(key: 'token') ?? ''});
 
     final response = await http.post(url, body: consumo.toJson());
     final decodedData = json.decode(response.body);
-    print("PAGE/LISTADO ALIMENTO: registrar consumo de alimento");
-    print(decodedData);
+    debugPrint('PAGE/LISTADO ALIMENTO: registrar consumo de alimento');
+    debugPrint(decodedData);
     consumo.id = decodedData['name'];
     return consumo.id!;
   }
@@ -78,8 +74,8 @@ class ListadoAlimentosState extends State<ListadoAlimentos> {
 
   //USADOS PARA EL LISTADO DE ALIMENTOS
   late List<Alimentos> _alimentos = [];
-  String query = "";
-  List<Alimentos> _dataAlimentos = [];
+  String query = '';
+  final List<Alimentos> _dataAlimentos = [];
 
   // INIT STATE
   @override
@@ -88,8 +84,8 @@ class ListadoAlimentosState extends State<ListadoAlimentos> {
     _listarAlimentos().then((value) {
       setState(() {
         _dataAlimentos.addAll(value);
-        print("PAGE/LISTADO ALIMENTO: dataAlimento");
-        print(_dataAlimentos);
+        debugPrint('PAGE/LISTADO ALIMENTO: dataAlimento');
+        debugPrint('$_dataAlimentos');
         _alimentos = _dataAlimentos;
       });
     });
@@ -129,14 +125,14 @@ class ListadoAlimentosState extends State<ListadoAlimentos> {
       //final caloriasAlimento = alimento.calorias.toLowerCase();
       final tipoAlimento = alimento.tipo.toLowerCase();
       final palabraBuscar = query.toLowerCase();
-      print("buscando");
+      debugPrint('buscando');
       return nombreAlimento.contains(palabraBuscar) ||
           tipoAlimento.contains(palabraBuscar);
     }).toList();
 
     setState(() {
       this.query = query;
-      this._alimentos = alimentos;
+      _alimentos = alimentos;
     });
   }
 
@@ -156,13 +152,13 @@ class ListadoAlimentosState extends State<ListadoAlimentos> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(children: [
-              Text("${dataAlimento.tipo} - ${(dataAlimento.medida)} "),
-              if (dataAlimento.tipo == "Bebida")
-                Text("mililitros")
+              Text('${dataAlimento.tipo} - ${(dataAlimento.medida)} '),
+              if (dataAlimento.tipo == 'Bebida')
+                Text('mililitros')
               else
-                Text("gramos")
+                Text('gramos')
             ]),
-            Text("${dataAlimento.calorias} calorías"),
+            Text('${dataAlimento.calorias} calorías'),
           ],
         ),
         trailing: Row(
@@ -176,7 +172,7 @@ class ListadoAlimentosState extends State<ListadoAlimentos> {
           ],
         ),
         onTap: () {
-          print('PAGE/LISTADO: alimento presionado');
+          debugPrint('PAGE/LISTADO: alimento presionado');
           _mostrarAlert(dataAlimento);
         },
       ),
@@ -185,17 +181,17 @@ class ListadoAlimentosState extends State<ListadoAlimentos> {
 
   //  DIALOG DE REGISTRO DE ALIMENTOS -----------------------------------------------------------
   void _mostrarAlert(Alimentos alimento) {
-    bool _firstClick = true;
+    bool firstClick = true;
     //LISTADO COMBO BOX
-    List<String> _horarioAlimento = ['Otros', 'Desayuno', 'Almuerzo', 'Cena'];
-    String _horarioSeleccionado = 'Otros';
+    List<String> horarioAlimento = ['Otros', 'Desayuno', 'Almuerzo', 'Cena'];
+    String horarioSeleccionado = 'Otros';
     // COMBO BOX para registro de alimento (desayuno - almuerzo - cena)
     List<DropdownMenuItem<String>> getHorarioDropdown() {
       List<DropdownMenuItem<String>> listaHorario = [];
-      _horarioAlimento.forEach((_horario) {
+      for (var horario in horarioAlimento) {
         listaHorario
-            .add(DropdownMenuItem(child: Text(_horario), value: _horario));
-      });
+            .add(DropdownMenuItem(value: horario, child: Text(horario)));
+      }
       return listaHorario;
     }
 
@@ -228,7 +224,7 @@ class ListadoAlimentosState extends State<ListadoAlimentos> {
                       // Seleccionar listado de alimentos -------
                       // Texto
                       Row(children: [
-                        Text("Seleccionar horario de registro"),
+                        Text('Seleccionar horario de registro'),
                         SizedBox(width: 5),
                         Icon(Icons.watch_later_outlined),
                       ]),
@@ -255,12 +251,12 @@ class ListadoAlimentosState extends State<ListadoAlimentos> {
                                 iconSize: 45,
                                 iconEnabledColor: Colors.green,
                                 isExpanded: true,
-                                value: _horarioSeleccionado,
+                                value: horarioSeleccionado,
                                 items: getHorarioDropdown(),
                                 onChanged: (opt) {
-                                  print(opt);
+                                  debugPrint(opt);
                                   setState(() {
-                                    _horarioSeleccionado = opt.toString();
+                                    horarioSeleccionado = opt.toString();
                                     //TODO: Agregar guardado de horario --------------
                                   });
                                 },
@@ -281,12 +277,12 @@ class ListadoAlimentosState extends State<ListadoAlimentos> {
                         child: Text('Cancelar')),
                     TextButton(
                         onPressed: () async {
-                          if (_firstClick) {
-                            _firstClick = false;
+                          if (firstClick) {
+                            firstClick = false;
                             await _registrarConsumo(ConsumoAlimentos(
                                 calorias: alimento.calorias,
                                 day: DateTime.now().day,
-                                horario: _horarioSeleccionado,
+                                horario: horarioSeleccionado,
                                 imagen: alimento.imagen,
                                 medida: alimento.medida,
                                 month: DateTime.now().month,
@@ -295,15 +291,16 @@ class ListadoAlimentosState extends State<ListadoAlimentos> {
                                 year: DateTime.now().year));
 
                             // PRINT para verificar valores que se registraron en el consumo
-                            print("calorías: ${alimento.calorias}");
-                            print("día: ${DateTime.now().day}");
-                            print("horario: ${_horarioSeleccionado}");
-                            print("medida: ${alimento.medida}");
-                            print("mes: ${DateTime.now().month}");
-                            print("nombre: ${alimento.nombre}");
-                            print("tipo: ${alimento.tipo}");
-                            print("año: ${DateTime.now().year}");
+                            debugPrint('calorías: ${alimento.calorias}');
+                            debugPrint('día: ${DateTime.now().day}');
+                            debugPrint('horario: $horarioSeleccionado');
+                            debugPrint('medida: ${alimento.medida}');
+                            debugPrint('mes: ${DateTime.now().month}');
+                            debugPrint('nombre: ${alimento.nombre}');
+                            debugPrint('tipo: ${alimento.tipo}');
+                            debugPrint('año: ${DateTime.now().year}');
 
+                            if (!context.mounted) return;
                             Navigator.of(context).pop();
                           } else {}
                         },

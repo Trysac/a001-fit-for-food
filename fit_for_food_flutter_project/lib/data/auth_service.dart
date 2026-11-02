@@ -9,7 +9,7 @@ class AuthServices extends ChangeNotifier {
   // Firebase Web API key, provided at build time (see BackendConfig)
   final String _firebaseToken = BackendConfig.firebaseWebApiKey;
   // LIBRERÍA para almacenar token
-  final storage = new FlutterSecureStorage();
+  final storage = FlutterSecureStorage();
   //LOGIN
   Future<String?> login(String email, String password) async {
     final Map<String, dynamic> authData = {
@@ -22,16 +22,16 @@ class AuthServices extends ChangeNotifier {
 
     final resp = await http.post(url, body: json.encode(authData));
     final Map<String, dynamic> decodeResp = json.decode(resp.body);
-    print('AUTH SERVICES: Login');
-    print(decodeResp);
+    debugPrint('AUTH SERVICES: Login');
+    debugPrint('$decodeResp');
     if (decodeResp.containsKey('idToken')) {
       // Token: hay que guardarlo en lugar seguro
       // Write value
       await storage.write(key: 'token', value: decodeResp['idToken']);
-      print("SERVICES/AUTH SERVICES: Token : ${storage.read(key: 'token')}");
+      debugPrint("SERVICES/AUTH SERVICES: Token : ${storage.read(key: 'token')}");
       // Write value
       await storage.write(key: 'idusuario', value: decodeResp['localId']);
-      print(
+      debugPrint(
           "SERVICES/AUTH SERVICES: LocalID : ${storage.read(key: 'idusuario')}");
       //decodeResp['idToken']
       return null;

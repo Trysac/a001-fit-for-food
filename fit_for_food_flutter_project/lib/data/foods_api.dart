@@ -1,9 +1,10 @@
 import 'dart:convert';
 
+import 'package:http/http.dart' as http;
+
 import 'package:fit_for_food_flutter_project/models/food.dart';
 
 class FoodsApi {
-  static get http => null;
 
   static Future<List<Food>> getBooks(String query) async {
     final url = Uri.parse(
@@ -26,5 +27,5 @@ class FoodsApi {
     }
   }
 
-  static getFoods(String query) {}
+  static Future<List<Food>> getFoods(String query) => getBooks(query);
 }

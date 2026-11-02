@@ -12,6 +12,8 @@ import 'package:flutter/material.dart';
 */
 
 class FilterLocalListPage extends StatefulWidget {
+  const FilterLocalListPage({super.key});
+
   @override
   FilterLocalListPageState createState() => FilterLocalListPageState();
 }

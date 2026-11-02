@@ -5,8 +5,7 @@ class ListadoConsumoHorario extends StatelessWidget {
   final List<ConsumoAlimentos> listMostrar;
   final String horarioSeleccionado;
   const ListadoConsumoHorario(
-      {Key? key, required this.listMostrar, required this.horarioSeleccionado})
-      : super(key: key);
+      {super.key, required this.listMostrar, required this.horarioSeleccionado});
 
   @override
   Widget build(BuildContext context) {
@@ -29,76 +28,75 @@ class ListadoConsumoHorario extends StatelessWidget {
 
   // Método para filtrar por día y horario de comida
   List<ConsumoAlimentos> _condicionalListado() {
-    List<ConsumoAlimentos> _listOtros = [];
-    List<ConsumoAlimentos> _listDesayuno = [];
-    List<ConsumoAlimentos> _listAlmuerzo = [];
-    List<ConsumoAlimentos> _listCena = [];
-    List<ConsumoAlimentos> _listTemp = [];
+    List<ConsumoAlimentos> listOtros = [];
+    List<ConsumoAlimentos> listDesayuno = [];
+    List<ConsumoAlimentos> listAlmuerzo = [];
+    List<ConsumoAlimentos> listCena = [];
+    List<ConsumoAlimentos> listTemp = [];
 
-    if (horarioSeleccionado == "Otros") {
+    if (horarioSeleccionado == 'Otros') {
       // Filtrado de OTROS
       //_listOtros = [];
       for (var i = 0; i < listMostrar.length; i++) {
-        if (listMostrar[i].horario == "Otros" &&
+        if (listMostrar[i].horario == 'Otros' &&
             listMostrar[i].day == DateTime.now().day &&
             listMostrar[i].month == DateTime.now().month &&
             listMostrar[i].year == DateTime.now().year) {
-          _listOtros.add(listMostrar[i]);
+          listOtros.add(listMostrar[i]);
         }
       }
-      _listTemp = _listOtros;
-      return _listTemp;
-    } else if (horarioSeleccionado == "Desayuno") {
+      listTemp = listOtros;
+      return listTemp;
+    } else if (horarioSeleccionado == 'Desayuno') {
       //DESAYUNO
-      _listDesayuno = [];
+      listDesayuno = [];
       for (var i = 0; i < listMostrar.length; i++) {
-        if (listMostrar[i].horario == "Desayuno" &&
+        if (listMostrar[i].horario == 'Desayuno' &&
             listMostrar[i].day == DateTime.now().day &&
             listMostrar[i].month == DateTime.now().month &&
             listMostrar[i].year == DateTime.now().year) {
-          _listDesayuno.add(listMostrar[i]);
+          listDesayuno.add(listMostrar[i]);
         }
       }
-      _listTemp = _listDesayuno;
-      return _listTemp;
-    } else if (horarioSeleccionado == "Almuerzo") {
+      listTemp = listDesayuno;
+      return listTemp;
+    } else if (horarioSeleccionado == 'Almuerzo') {
       // Filtrado de ALMUERZO
-      _listAlmuerzo = [];
+      listAlmuerzo = [];
       for (var i = 0; i < listMostrar.length; i++) {
-        if (listMostrar[i].horario == "Almuerzo" &&
+        if (listMostrar[i].horario == 'Almuerzo' &&
             listMostrar[i].day == DateTime.now().day &&
             listMostrar[i].month == DateTime.now().month &&
             listMostrar[i].year == DateTime.now().year) {
-          _listAlmuerzo.add(listMostrar[i]);
+          listAlmuerzo.add(listMostrar[i]);
         }
       }
-      _listTemp = _listAlmuerzo;
-      return _listTemp;
-    } else if (horarioSeleccionado == "Cena") {
+      listTemp = listAlmuerzo;
+      return listTemp;
+    } else if (horarioSeleccionado == 'Cena') {
       // Filtrado de CENA
-      _listCena = [];
+      listCena = [];
       for (var i = 0; i < listMostrar.length; i++) {
-        if (listMostrar[i].horario == "Cena" &&
+        if (listMostrar[i].horario == 'Cena' &&
             listMostrar[i].day == DateTime.now().day &&
             listMostrar[i].month == DateTime.now().month &&
             listMostrar[i].year == DateTime.now().year) {
-          _listCena.add(listMostrar[i]);
+          listCena.add(listMostrar[i]);
         }
       }
-      _listTemp = _listCena;
-      return _listTemp;
+      listTemp = listCena;
+      return listTemp;
     } else {
-      _listTemp = [];
-      return _listTemp;
+      listTemp = [];
+      return listTemp;
     }
-    ;
   }
 }
 
 // LISTADO DE ALIMENTOS.-----------------------------------------------------------------------
 Widget buildFood(ConsumoAlimentos dataConsumo) {
-  String? ml = "ml";
-  String? gr = "gr";
+  String? ml = 'ml';
+  String? gr = 'gr';
   return Column(children: [
     Row(
       mainAxisAlignment: MainAxisAlignment.start,
@@ -120,15 +118,15 @@ Widget buildFood(ConsumoAlimentos dataConsumo) {
             text: TextSpan(
                 style: TextStyle(color: Colors.black54, fontSize: 14.0),
                 children: [
-                  TextSpan(text: "${dataConsumo.medida}"),
-                  if (dataConsumo.tipo == "Bebida")
-                    TextSpan(text: "${ml}\n")
+                  TextSpan(text: '${dataConsumo.medida}'),
+                  if (dataConsumo.tipo == 'Bebida')
+                    TextSpan(text: '$ml\n')
                   else
                     TextSpan(
-                      text: "${gr}\n",
+                      text: '$gr\n',
                     ),
                   TextSpan(
-                    text: "${dataConsumo.calorias} calorías",
+                    text: '${dataConsumo.calorias} calorías',
                   ),
                 ]),
             textAlign: TextAlign.end,
@@ -138,28 +136,4 @@ Widget buildFood(ConsumoAlimentos dataConsumo) {
     ),
     const Padding(padding: EdgeInsets.symmetric(vertical: 8.0)),
   ]);
-
-  return ListTile(
-    leading: Image.network(
-      dataConsumo.imagen,
-      fit: BoxFit.cover,
-      width: 50,
-      height: 50,
-    ),
-    title: Text(dataConsumo.nombre),
-    subtitle: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(children: [
-          Text("${dataConsumo.tipo} - ${(dataConsumo.medida)} "),
-          if (dataConsumo.tipo == "Bebida")
-            Text("mililitros")
-          else
-            Text("gramos")
-        ]),
-        Text("${dataConsumo.calorias} calorías"),
-      ],
-    ),
-    trailing: Column(mainAxisSize: MainAxisSize.min),
-  );
 }

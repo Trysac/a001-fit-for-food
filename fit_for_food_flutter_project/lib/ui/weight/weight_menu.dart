@@ -1,12 +1,11 @@
 import 'package:fit_for_food_flutter_project/ui/reports/consumption_charts.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class WeightMenu extends StatefulWidget {
-  const WeightMenu({Key? key}) : super(key: key);
+  const WeightMenu({super.key});
 
   @override
-  _WeightMenuState createState() => _WeightMenuState();
+  State<WeightMenu> createState() => _WeightMenuState();
 }
 
 class _WeightMenuState extends State<WeightMenu> {

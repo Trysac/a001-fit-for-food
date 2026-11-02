@@ -25,18 +25,18 @@ class Alimentos {
   String toJson() => json.encode(toMap());
 
   factory Alimentos.fromMap(Map<String, dynamic> json) => Alimentos(
-        calorias: json["calorias"],
-        imagen: json["imagen"],
-        medida: json["medida"],
-        nombre: json["nombre"],
-        tipo: json["tipo"],
+        calorias: json['calorias'],
+        imagen: json['imagen'],
+        medida: json['medida'],
+        nombre: json['nombre'],
+        tipo: json['tipo'],
       );
 
   Map<String, dynamic> toMap() => {
-        "calorias": calorias,
-        "imagen": imagen,
-        "medida": medida,
-        "nombre": nombre,
-        "tipo": tipo,
+        'calorias': calorias,
+        'imagen': imagen,
+        'medida': medida,
+        'nombre': nombre,
+        'tipo': tipo,
       };
 }

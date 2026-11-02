@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 class NotificationPage extends StatefulWidget {
-  const NotificationPage({Key? key}) : super(key: key);
+  const NotificationPage({super.key});
 
   @override
-  _NotificationPageState createState() => _NotificationPageState();
+  State<NotificationPage> createState() => _NotificationPageState();
 }
 
 class _NotificationPageState extends State<NotificationPage> {
@@ -42,25 +42,25 @@ class _NotificationPageState extends State<NotificationPage> {
                 DropdownButtonFormField(
                   items: [
                     DropdownMenuItem<String>(
+                        value: 'C',
                         child: Row(
                           children: [
                             Icon(Icons.food_bank),
                             Text(' Comida'),
                           ],
                         ),
-                        value: 'C',
                       ),
                       DropdownMenuItem<String>(
+                        value: 'A',
                         child: Row(
                           children: [
                             Icon(Icons.water),
                             Text(' Agua'),
                           ],
                         ),
-                        value: 'A',
                       ),
                   ].toList(),
-                  value: foodwatSelectedValue,
+                  initialValue: foodwatSelectedValue,
                     onChanged: (String? value) {
                       setState(() {
                         foodwatSelectedValue = value;
@@ -75,7 +75,7 @@ class _NotificationPageState extends State<NotificationPage> {
                 SizedBox(height: 20),
                 ElevatedButton(
                   
-                 onPressed: _show, child: Text('Elegir hora', textScaleFactor: 1.2)
+                 onPressed: _show, child: Text('Elegir hora', textScaler: const TextScaler.linear(1.2))
                  ),
                  SizedBox(height: 10),
                 Text(
@@ -105,7 +105,7 @@ class _NotificationPageState extends State<NotificationPage> {
                     ),
                   ),
                 SizedBox(height: 20),
-                Text('Historial de comida y agua', style: TextStyle(fontWeight: FontWeight.bold), textScaleFactor: 1.5),
+                Text('Historial de comida y agua', style: TextStyle(fontWeight: FontWeight.bold), textScaler: const TextScaler.linear(1.5)),
                 SizedBox(height: 20),
                 Padding(
                   padding: EdgeInsets.all(8.0),
@@ -114,32 +114,32 @@ class _NotificationPageState extends State<NotificationPage> {
                     children: [
                       TableRow(
                         children: [
-                          Center(child: Text("Menú del día")),
-                          Center(child: Text("Hora")),
+                          Center(child: Text('Menú del día')),
+                          Center(child: Text('Hora')),
                         ],
                       ),
                       TableRow(
                         children: [
-                          Center(child: Text("Comida")),
-                          Center(child: Text("13:00")),
+                          Center(child: Text('Comida')),
+                          Center(child: Text('13:00')),
                         ],
                       ),
                       TableRow(
                         children: [
-                          Center(child: Text("Agua")),
-                          Center(child: Text("13:20")),
+                          Center(child: Text('Agua')),
+                          Center(child: Text('13:20')),
                         ],
                       ),
                       TableRow(
                         children: [
-                          Center(child: Text("Agua")),
-                          Center(child: Text("15:00")),
+                          Center(child: Text('Agua')),
+                          Center(child: Text('15:00')),
                         ],
                       ),
                       TableRow(
                         children: [
-                          Center(child: Text("Comida")),
-                          Center(child: Text("18:00")),
+                          Center(child: Text('Comida')),
+                          Center(child: Text('18:00')),
                         ],
                       ),
                     ],

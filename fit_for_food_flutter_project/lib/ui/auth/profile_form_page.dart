@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:fit_for_food_flutter_project/ui/home/home_page.dart';
 
 class FormPage extends StatefulWidget {
-  const FormPage({Key? key}) : super(key: key);
+  const FormPage({super.key});
 
   @override
-  _FormPageState createState() => _FormPageState();
+  State<FormPage> createState() => _FormPageState();
 }
 
 class _FormPageState extends State<FormPage> {
@@ -95,15 +95,15 @@ class _FormPageState extends State<FormPage> {
                   DropdownButtonFormField(
                     items: const [
                       DropdownMenuItem<String>(
-                        child: Text('Femenino'),
                         value: 'F',
+                        child: Text('Femenino'),
                       ),
                       DropdownMenuItem<String>(
-                        child: Text('Masculino'),
                         value: 'M',
+                        child: Text('Masculino'),
                       ),
                     ].toList(),
-                    value: genreSelectedValue,
+                    initialValue: genreSelectedValue,
                     onChanged: (String? value) {
                       setState(() {
                         genreSelectedValue = value;
@@ -119,23 +119,23 @@ class _FormPageState extends State<FormPage> {
                   DropdownButtonFormField(
                     items: const [
                       DropdownMenuItem<String>(
-                        child: Text('Sedentario'),
                         value: 'S',
+                        child: Text('Sedentario'),
                       ),
                       DropdownMenuItem<String>(
-                        child: Text('Poco activo'),
                         value: 'P',
+                        child: Text('Poco activo'),
                       ),
                       DropdownMenuItem<String>(
-                        child: Text('Activo'),
                         value: 'A',
+                        child: Text('Activo'),
                       ),
                       DropdownMenuItem<String>(
-                        child: Text('Muy activo'),
                         value: 'M',
+                        child: Text('Muy activo'),
                       ),
                     ].toList(),
-                    value: activityLevelSelectedValue,
+                    initialValue: activityLevelSelectedValue,
                     onChanged: (String? value) {
                       setState(() {
                         activityLevelSelectedValue = value;

@@ -5,10 +5,10 @@ import 'package:fit_for_food_flutter_project/ui/foods/filter_local_list_page.dar
 import 'package:fit_for_food_flutter_project/ui/foods/filter_network_list_page.dart';
 
 class ComidasPage extends StatefulWidget {
-  ComidasPage({Key? key}) : super(key: key);
+  const ComidasPage({super.key});
 
   @override
-  _ComidasPageState createState() => _ComidasPageState();
+  State<ComidasPage> createState() => _ComidasPageState();
 }
 
 class _ComidasPageState extends State<ComidasPage> {

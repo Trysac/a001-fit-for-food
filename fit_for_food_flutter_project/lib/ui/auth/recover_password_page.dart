@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:fit_for_food_flutter_project/ui/auth/login_page.dart';
 
 class RecoverPage extends StatefulWidget {
+  const RecoverPage({super.key});
+
 
 
   @override
-  _RecoverPageState createState() => _RecoverPageState();
+  State<RecoverPage> createState() => _RecoverPageState();
 }
 
 class _RecoverPageState extends State<RecoverPage> {

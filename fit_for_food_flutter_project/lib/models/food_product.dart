@@ -1,35 +1,11 @@
-// CLASE DE COLOR AZUL SEGÚN  EL DIAGRAMA FÍSICO
+// Food product entity from the original physical data model.
 class ProductoAlimento {
-  // ATRIBUTOS
-  String _nombre = "";
-  double _calorias = 0;
-  int _gradoRecomendacion = 0;
-  int _idProducto = 0;
-
-  // GETTERS AND SETTERS
-  String get nombre => _nombre;
-  set nombre(String nombre) {
-    _nombre = nombre;
-  }
-
-  double get calorias => _calorias;
-  set calorias(double calorias) {
-    _calorias = calorias;
-  }
-
-  int get gradoRecomendacion => _gradoRecomendacion;
-  set gradoRecomendacion(int gradoRecomendacion) {
-    _gradoRecomendacion = gradoRecomendacion;
-  }
-
-  int get idProducto => _idProducto;
-  set idProducto(int idProducto) {
-    _idProducto = idProducto;
-  }
+  String nombre = '';
+  double calorias = 0;
+  int gradoRecomendacion = 0;
+  int idProducto = 0;
 }
 
-// ENUM
 enum EnumTipo { textoPrueba }
+
 enum EnumObjetivoCaloricoRelacionado { textoPrueba }
-// MÉTODO
-_productoAlimento() {}

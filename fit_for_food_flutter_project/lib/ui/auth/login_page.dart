@@ -4,12 +4,11 @@ import 'package:fit_for_food_flutter_project/ui/common/notifications_service.dar
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'package:fit_for_food_flutter_project/ui/home/home_page.dart';
 import 'package:fit_for_food_flutter_project/ui/auth/restore_password_page.dart';
 import 'package:fit_for_food_flutter_project/ui/auth/register_page.dart';
 
 class LoginPage extends StatelessWidget {
-  const LoginPage({Key? key}) : super(key: key);
+  const LoginPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +29,7 @@ class LoginPage extends StatelessWidget {
 
 // AGREGADO: Clase separada para usar un child del ChangeNotifierProvider
 class _LoginForm extends StatelessWidget {
-  const _LoginForm({
-    Key? key,
-  }) : super(key: key);
+  const _LoginForm();
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +63,7 @@ class _LoginForm extends StatelessWidget {
               // AGREGADO (validar correo)
               String pattern =
                   r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$';
-              RegExp regExp = new RegExp(pattern);
+              RegExp regExp = RegExp(pattern);
               return regExp.hasMatch(value ?? '')
                   ? null
                   : 'Ingrese un correo válido';
@@ -113,7 +110,7 @@ class _LoginForm extends StatelessWidget {
                 child: Text(
                   '¿Olvidaste tu contraseña?',
                   style: TextStyle(
-                    color: Colors.black.withOpacity(0.4),
+                    color: Colors.black.withValues(alpha: 0.4),
                     fontSize: 12.0,
                   ),
                 ),
@@ -148,10 +145,11 @@ class _LoginForm extends StatelessWidget {
                       final String? errorMessage = await authServices.login(
                           loginform.email, loginform.password);
                       // Manejo de error
+                      if (!context.mounted) return;
                       if (errorMessage == null) {
                         Navigator.popAndPushNamed(context, 'homePage');
                       } else {
-                        print(errorMessage);
+                        debugPrint(errorMessage);
                         // Notificación inferior
                         NotificationsServices.showSnackBar(errorMessage);
                         loginform.isloading = false;
@@ -182,7 +180,7 @@ class _LoginForm extends StatelessWidget {
               Text(
                 '''¿Aún no tienes una cuenta? ''',
                 style: TextStyle(
-                  color: Colors.black.withOpacity(0.5),
+                  color: Colors.black.withValues(alpha: 0.5),
                   fontSize: 16.0,
                 ),
               ),

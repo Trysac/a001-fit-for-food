@@ -8,10 +8,10 @@ import 'package:fit_for_food_flutter_project/ui/home/home_menu.dart';
 import 'package:fit_for_food_flutter_project/ui/reports/reports_menu.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({Key? key}) : super(key: key);
+  const HomePage({super.key});
 
   @override
-  _HomePageState createState() => _HomePageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {

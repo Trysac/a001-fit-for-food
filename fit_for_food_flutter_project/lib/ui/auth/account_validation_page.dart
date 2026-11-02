@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:fit_for_food_flutter_project/ui/auth/profile_form_page.dart';
 
 class AccountValidationPage extends StatefulWidget {
-  const AccountValidationPage({Key? key}) : super(key: key);
+  const AccountValidationPage({super.key});
 
   @override
-  _AccountValidationPageState createState() => _AccountValidationPageState();
+  State<AccountValidationPage> createState() => _AccountValidationPageState();
 }
 
 class _AccountValidationPageState extends State<AccountValidationPage> {

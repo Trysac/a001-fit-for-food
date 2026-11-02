@@ -1,7 +1,5 @@
 import 'package:fit_for_food_flutter_project/models/food_consumption.dart';
-import 'package:fit_for_food_flutter_project/models/food.dart';
 import 'package:fit_for_food_flutter_project/ui/foods/consumption_list_page.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'dart:async';
@@ -12,10 +10,10 @@ import 'package:http/http.dart' as http;
 
 // HOME MENU (desayuno - almuerzo - cena)-----------------------------------------------------
 class HomeMenu extends StatefulWidget {
-  const HomeMenu({Key? key}) : super(key: key);
+  const HomeMenu({super.key});
 
   @override
-  _HomeMenuState createState() => _HomeMenuState();
+  State<HomeMenu> createState() => _HomeMenuState();
 }
 
 class _HomeMenuState extends State<HomeMenu> {
@@ -25,7 +23,7 @@ class _HomeMenuState extends State<HomeMenu> {
    POST: REGISTRAR CONSUMO
 */
   // Funciones para leer del flutter secure Storage
-  final _storage = new FlutterSecureStorage();
+  final _storage = FlutterSecureStorage();
   Future<String> readToken() async {
     return await _storage.read(key: 'token') ?? '';
   }
@@ -37,48 +35,41 @@ class _HomeMenuState extends State<HomeMenu> {
   final List<ConsumoAlimentos> _listConsumo = [];
 
   Future _listarConsumo() async {
-    String _token = await readToken();
-    String _idusuario = await readId();
+    String idusuario = await readId();
 
-    print("ID USUARIO: " + _idusuario);
-    final String _baseUrl = BackendConfig.databaseHost;
-    final url = Uri.https(_baseUrl, 'usuarios/$_idusuario/consumo.json',
+    debugPrint('ID USUARIO: $idusuario');
+    final String baseUrl = BackendConfig.databaseHost;
+    final url = Uri.https(baseUrl, 'usuarios/$idusuario/consumo.json',
         {'auth': await _storage.read(key: 'token') ?? ''});
     final response = await http.get(url);
     if (json.decode(response.body) == null) return _listConsumo;
     final Map<String, dynamic> consumoMap = json.decode(response.body);
 
     //Imprimir Json
-    print("PAGE/LISTADO CONSUMO: cargar alimentos");
+    debugPrint('PAGE/LISTADO CONSUMO: cargar alimentos');
     consumoMap.forEach((key, value) {
-      final _temp = ConsumoAlimentos.fromMap(value);
-      _temp.id = key;
-      this._listConsumo.add(_temp);
+      final temp = ConsumoAlimentos.fromMap(value);
+      temp.id = key;
+      _listConsumo.add(temp);
     });
-    return this._listConsumo;
+    return _listConsumo;
   }
 
 //FIN SERVICES_REGISTRAR ALIMENTO -----------------------------------------------------------
   //USADOS PARA EL LISTADO DE ALIMENTOS
   late List<ConsumoAlimentos> _listconsumo = [];
-  List<ConsumoAlimentos> _dataConsumo = [];
-  // LISTAS AUXILIARES
-  late List<ConsumoAlimentos> _listOtros = [];
-  late List<ConsumoAlimentos> _listDesayuno = [];
-  late List<ConsumoAlimentos> _listAlmuerzo = [];
-  late List<ConsumoAlimentos> _listCena = [];
-  late List<ConsumoAlimentos> _listMostrar = [];
+  final List<ConsumoAlimentos> _dataConsumo = [];
 
   //LISTADO COMBO BOX
-  List<String> _horarioAlimento = ['Otros', 'Desayuno', 'Almuerzo', 'Cena'];
-  String _horarioSeleccionado = "Otros";
+  final List<String> _horarioAlimento = ['Otros', 'Desayuno', 'Almuerzo', 'Cena'];
+  String _horarioSeleccionado = 'Otros';
   // COMBO BOX para listado de alimento (desayuno - almuerzo - cena)
   List<DropdownMenuItem<String>> _getHorarioDropdown() {
     List<DropdownMenuItem<String>> listaHorario = [];
-    _horarioAlimento.forEach((_horario) {
+    for (var horario in _horarioAlimento) {
       listaHorario
-          .add(DropdownMenuItem(child: Text(_horario), value: _horario));
-    });
+          .add(DropdownMenuItem(value: horario, child: Text(horario)));
+    }
     return listaHorario;
   }
 
@@ -89,8 +80,8 @@ class _HomeMenuState extends State<HomeMenu> {
     _listarConsumo().then((value) {
       setState(() {
         _dataConsumo.addAll(value);
-        print("PAGE/LISTADO CONSUMO: dataAlimento");
-        print(_dataConsumo);
+        debugPrint('PAGE/LISTADO CONSUMO: dataAlimento');
+        debugPrint('$_dataConsumo');
         _listconsumo = _dataConsumo;
       });
     });
@@ -105,7 +96,7 @@ class _HomeMenuState extends State<HomeMenu> {
           children: <Widget>[
             const Padding(padding: EdgeInsets.symmetric(vertical: 10.0)),
             // CALENDARIO (DÍA ACTUAL) --------------------------------------------------------
-            _CalendarToday(),
+            _calendarToday(),
             const Padding(padding: EdgeInsets.symmetric(vertical: 10.0)),
             const Text(
               'Calorías totales',
@@ -139,7 +130,7 @@ class _HomeMenuState extends State<HomeMenu> {
             // Seleccionar listado de alimentos -------
             // Texto
             Row(children: [
-              Text("Seleccionar horario de listado"),
+              Text('Seleccionar horario de listado'),
               SizedBox(width: 5),
               Icon(Icons.watch_later_outlined),
             ]),
@@ -167,10 +158,10 @@ class _HomeMenuState extends State<HomeMenu> {
                       isExpanded: true,
                       value: _horarioSeleccionado,
                       items: _getHorarioDropdown(),
-                      onChanged: (_opt) {
-                        print(_opt);
+                      onChanged: (opt) {
+                        debugPrint(opt);
                         setState(() {
-                          _horarioSeleccionado = _opt.toString();
+                          _horarioSeleccionado = opt.toString();
                           //TODO: Mostrar pantalla --------------
                         });
                       },
@@ -198,7 +189,7 @@ class _HomeMenuState extends State<HomeMenu> {
 }
 
 // CALENDARIO (DÍA ACTUAL) --------------------------------------------------------------
-Widget _CalendarToday() {
+Widget _calendarToday() {
   DateTime date = DateTime.now();
   List<String> month = [
     'Enero',

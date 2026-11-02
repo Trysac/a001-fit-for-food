@@ -34,26 +34,26 @@ class ConsumoAlimentos {
 
   factory ConsumoAlimentos.fromMap(Map<String, dynamic> json) =>
       ConsumoAlimentos(
-        calorias: json["calorias"],
-        day: json["day"],
-        horario: json["horario"],
-        imagen: json["imagen"],
-        medida: json["medida"],
-        month: json["month"],
-        nombre: json["nombre"],
-        tipo: json["tipo"],
-        year: json["year"],
+        calorias: json['calorias'],
+        day: json['day'],
+        horario: json['horario'],
+        imagen: json['imagen'],
+        medida: json['medida'],
+        month: json['month'],
+        nombre: json['nombre'],
+        tipo: json['tipo'],
+        year: json['year'],
       );
 
   Map<String, dynamic> toMap() => {
-        "calorias": calorias,
-        "day": day,
-        "horario": horario,
-        "imagen": imagen,
-        "medida": medida,
-        "month": month,
-        "nombre": nombre,
-        "tipo": tipo,
-        "year": year,
+        'calorias': calorias,
+        'day': day,
+        'horario': horario,
+        'imagen': imagen,
+        'medida': medida,
+        'month': month,
+        'nombre': nombre,
+        'tipo': tipo,
+        'year': year,
       };
 }

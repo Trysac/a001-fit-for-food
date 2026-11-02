@@ -13,13 +13,13 @@ class AlimentoServices extends ChangeNotifier {
     final response = await http.get(url);
     final Map<String, dynamic> alimentosMap = json.decode(response.body);
     //Imprimir Json
-    print("ALIMENTOS_SERVICES: cargarAlimentos");
+    debugPrint('ALIMENTOS_SERVICES: cargarAlimentos');
     alimentosMap.forEach((key, value) {
       final temp = Alimentos.fromMap(value);
       temp.id = key;
-      this.listAlimentos.add(temp);
+      listAlimentos.add(temp);
     });
     notifyListeners();
-    return this.listAlimentos;
+    return listAlimentos;
   }
 }

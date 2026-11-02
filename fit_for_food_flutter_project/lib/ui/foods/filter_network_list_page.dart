@@ -14,6 +14,8 @@ import 'package:flutter/material.dart';
 */
 
 class FilterNetworkListPage extends StatefulWidget {
+  const FilterNetworkListPage({super.key});
+
   @override
   FilterNetworkListPageState createState() => FilterNetworkListPageState();
 }
@@ -85,7 +87,7 @@ class FilterNetworkListPageState extends State<FilterNetworkListPage> {
 
         setState(() {
           this.query = query;
-          this.foods = books;
+          foods = books;
         });
       });
 
