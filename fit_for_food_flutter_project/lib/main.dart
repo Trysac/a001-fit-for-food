@@ -1,9 +1,9 @@
-import 'package:fit_for_food_flutter_project/Services/auth_services.dart';
-import 'package:fit_for_food_flutter_project/Services/notifications_services.dart';
-import 'package:fit_for_food_flutter_project/View/Menu/home_page.dart';
+import 'package:fit_for_food_flutter_project/data/auth_service.dart';
+import 'package:fit_for_food_flutter_project/ui/common/notifications_service.dart';
+import 'package:fit_for_food_flutter_project/ui/home/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'View/Login/login_page.dart';
+import 'package:fit_for_food_flutter_project/ui/auth/login_page.dart';
 
 void main() => runApp(AppState());
 
