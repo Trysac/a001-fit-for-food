@@ -7,6 +7,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'dart:async';
 // SERVICIO: Hacer peticiones HTTP
 import 'dart:convert';
+import 'package:fit_for_food_flutter_project/Services/backend_config.dart';
 import 'package:http/http.dart' as http;
 
 // HOME MENU (desayuno - almuerzo - cena)-----------------------------------------------------
@@ -22,7 +23,6 @@ class _HomeMenuState extends State<HomeMenu> {
   INICIO SERVICES_REGISTRAR ALIMENTO --------------------------------------------------------------
    NOTA: Luego se optimizará el código para trabajarlo separado
    POST: REGISTRAR CONSUMO
-   https://pruebafirebaserest-default-rtdb.firebaseio.com/consumo.json
 */
   // Funciones para leer del flutter secure Storage
   final _storage = new FlutterSecureStorage();
@@ -41,10 +41,7 @@ class _HomeMenuState extends State<HomeMenu> {
     String _idusuario = await readId();
 
     print("ID USUARIO: " + _idusuario);
-    final String _baseUrl = "pruebafirebaserest-default-rtdb.firebaseio.com";
-    /*String url =
-      "https://pruebafirebaserest-default-rtdb.firebaseio.com/consumo.json";
-    Uri uri = Uri.parse(url);*/
+    final String _baseUrl = BackendConfig.databaseHost;
     final url = Uri.https(_baseUrl, 'usuarios/$_idusuario/consumo.json',
         {'auth': await _storage.read(key: 'token') ?? ''});
     final response = await http.get(url);

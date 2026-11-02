@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
+import 'package:fit_for_food_flutter_project/Services/backend_config.dart';
 
-// usuario: vander123@gmail.com
-// contraseña: 123456
 class AuthServices extends ChangeNotifier {
   final String _baseURL = 'identitytoolkit.googleapis.com';
-  // token de acceso a la API de FIREBASE
-  final String _firebaseToken = 'REDACTED_FIREBASE_API_KEY';
+  // Firebase Web API key, provided at build time (see BackendConfig)
+  final String _firebaseToken = BackendConfig.firebaseWebApiKey;
   // LIBRERÍA para almacenar token
   final storage = new FlutterSecureStorage();
   //LOGIN

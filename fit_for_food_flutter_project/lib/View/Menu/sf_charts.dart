@@ -6,6 +6,7 @@ import 'package:syncfusion_flutter_charts/charts.dart';
 import 'package:http/http.dart' as http;
 import 'dart:async';
 import 'dart:convert';
+import 'package:fit_for_food_flutter_project/Services/backend_config.dart';
 
 /* <------------------------------ GRÁFICO_HIDRATACIÓN ------------------------------> */
 class SFHydratationLineChart extends StatefulWidget {
@@ -31,16 +32,15 @@ class _SFHydratationLineChartState extends State<SFHydratationLineChart> {
   // NOTA: Luego se optimizará para trabajarlo separado
 
   // GET: LISTAR CONSUMO DE ALIMENTOS
-  // https://pruebafirebaserest-default-rtdb.firebaseio.com/alimentos.json
 
-  final String _baseUrl = "pruebafirebaserest-default-rtdb.firebaseio.com";
+  final String _baseUrl = BackendConfig.databaseHost;
   final List<ConsumoAlimentos> listBebida = [];
 
   Future<List<ConsumoAlimentos>> cargarConsumo() async {
     String _token = await readToken();
     String _idusuario = await readId();
 
-    final String _baseUrl = "pruebafirebaserest-default-rtdb.firebaseio.com";
+    final String _baseUrl = BackendConfig.databaseHost;
 
     final url = Uri.https(_baseUrl, 'usuarios/$_idusuario/consumo.json',
         {'auth': await _storage.read(key: 'token') ?? ''});
@@ -152,15 +152,14 @@ class _SFCaloriesLineChartState extends State<SFCaloriesLineChart> {
   // NOTA: Luego se optimizará para trabajarlo separado
 
   // GET: LISTAR CONSUMO DE ALIMENTOS
-  // https://pruebafirebaserest-default-rtdb.firebaseio.com/alimentos.json
 
-  final String _baseUrl = "pruebafirebaserest-default-rtdb.firebaseio.com";
+  final String _baseUrl = BackendConfig.databaseHost;
   final List<ConsumoAlimentos> listCalorias = [];
 
   Future<List<ConsumoAlimentos>> cargarConsumo() async {
     String _token = await readToken();
     String _idusuario = await readId();
-    final String _baseUrl = "pruebafirebaserest-default-rtdb.firebaseio.com";
+    final String _baseUrl = BackendConfig.databaseHost;
 
     final url = Uri.https(_baseUrl, 'usuarios/$_idusuario/consumo.json',
         {'auth': await _storage.read(key: 'token') ?? ''});

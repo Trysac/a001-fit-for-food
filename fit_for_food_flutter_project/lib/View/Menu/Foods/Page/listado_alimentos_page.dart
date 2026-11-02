@@ -13,6 +13,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 // SERVICIO: Hacer peticiones HTTP
 import 'dart:convert';
+import 'package:fit_for_food_flutter_project/Services/backend_config.dart';
 
 class ListadoAlimentos extends StatefulWidget {
   @override
@@ -25,16 +26,12 @@ class ListadoAlimentosState extends State<ListadoAlimentos> {
    NOTA: Luego se optimizará para trabajarlo separado
 
    GET: LISTAR ALIMENTOS
-   https://pruebafirebaserest-default-rtdb.firebaseio.com/alimentos.json
 */
-  final String _baseUrl = "prueba2firebaserest-default-rtdb.firebaseio.com";
+  final String _baseUrl = BackendConfig.databaseHost;
   final List<Alimentos> _listAlimentos = [];
 
   Future<List<Alimentos>> _listarAlimentos() async {
-    String url =
-        "https://prueba2firebaserest-default-rtdb.firebaseio.com/alimentos.json";
-    // final url = Uri.http(_baseUrl, "alimentos.json");
-    Uri uri = Uri.parse(url);
+    Uri uri = Uri.https(_baseUrl, "alimentos.json");
     final response = await http.get(uri);
     final Map<String, dynamic> alimentosMap = json.decode(response.body);
     //Imprimir Json
@@ -51,7 +48,6 @@ class ListadoAlimentosState extends State<ListadoAlimentos> {
   INICIO SERVICES_REGISTRAR ALIMENTO --------------------------------------------------------------
    NOTA: Luego se optimizará el código para trabajarlo separado
    POST: REGISTRAR CONSUMO
-   https://pruebafirebaserest-default-rtdb.firebaseio.com/consumo.json
 */
   // Funciones para leer del flutter secure Storage
   final _storage = new FlutterSecureStorage();
@@ -67,11 +63,7 @@ class ListadoAlimentosState extends State<ListadoAlimentos> {
     String _token = await readToken();
     String _idusuario = await readId();
 
-    final String _baseUrl = "pruebafirebaserest-default-rtdb.firebaseio.com";
-    /*
-    String url =
-        "https://pruebafirebaserest-default-rtdb.firebaseio.com/consumo.json";
-    Uri uri = Uri.parse(url);*/
+    final String _baseUrl = BackendConfig.databaseHost;
     final url = Uri.https(_baseUrl, 'usuarios/$_idusuario/consumo.json',
         {'auth': await _storage.read(key: 'token') ?? ''});
 

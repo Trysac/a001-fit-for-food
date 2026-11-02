@@ -3,10 +3,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
 // SERVICIO: Hacer peticiones HTTP
 import 'dart:convert';
+import 'package:fit_for_food_flutter_project/Services/backend_config.dart';
 
 class AlimentoServices extends ChangeNotifier {
-  // https://pruebafirebaserest-default-rtdb.firebaseio.com/alimentos.json
-  final String _baseUrl = "pruebafirebaserest-default-rtdb.firebaseio.com";
+  final String _baseUrl = BackendConfig.databaseHost;
   final List<Alimentos> listAlimentos = [];
   Future<List<Alimentos>> cargarAlimentos() async {
     final url = Uri.http(_baseUrl, 'alimentos.json');
