@@ -12,6 +12,15 @@ over time. Everything is stored on the device, with no account needed.
 |---|---|
 | ![Dark theme](docs/screenshots/today-phone-dark.png) | ![History on a wide screen](docs/screenshots/history-desktop.png) |
 
+## Play it
+
+- **In your browser:** [trysac.github.io/Fit_For_Food_Flutter_App](https://trysac.github.io/Fit_For_Food_Flutter_App/)
+- **Get the code:** fork this repository, or clone it:
+
+  ```bash
+  git clone https://github.com/Trysac/Fit_For_Food_Flutter_App.git
+  ```
+
 ## Run it
 
 Requires **Flutter 3.47.9** (Dart 3.13.7) or a later 3.x stable release.
