@@ -14,11 +14,11 @@ over time. Everything is stored on the device, with no account needed.
 
 ## Play it
 
-- **In your browser:** [trysac.github.io/Fit_For_Food_Flutter_App](https://trysac.github.io/Fit_For_Food_Flutter_App/)
+- **In your browser:** [trysac.github.io/a001-fit-for-food](https://trysac.github.io/a001-fit-for-food/)
 - **Get the code:** fork this repository, or clone it:
 
   ```bash
-  git clone https://github.com/Trysac/Fit_For_Food_Flutter_App.git
+  git clone https://github.com/Trysac/a001-fit-for-food.git
   ```
 
 ## Run it
